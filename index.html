@@ -3730,11 +3730,21 @@ function scApplyExportFilter(items){
   if(state.scExportThietBi.length) out = out.filter(item=>state.scExportThietBi.includes(item.thietBi));
   return out;
 }
+// Cot "Cho phep thi cong" dung chung cho cac file xuat Sua chua — de loc bang AutoFilter trong Excel va doi chieu
+// voi Tong quan (Tong quan chi tinh hang muc DA duoc cho phep thi cong).
+function scChoPhepCols(item){
+  let tg = '';
+  if(item.choPhepThiCong && item.thoiGianChoPhep){
+    const t = new Date(item.thoiGianChoPhep);
+    tg = isNaN(t) ? String(item.thoiGianChoPhep) : t.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  }
+  return [item.choPhepThiCong?'X':'', item.choPhepThiCong?(item.nguoiChoPhep||''):'', tg];
+}
 window.exportSuaChua = async function(){
   if(!(await withXLSXReady())) return;
   const sourceItems = scApplyExportFilter(state.suaChua);
   if(!sourceItems.length){ alert('Chưa có hạng mục sửa chữa nào để xuất (với bộ lọc đang chọn).'); return; }
-  const NCOL = 16;
+  const NCOL = 19;
   const byDot = {};
   sourceItems.forEach(item=>{ const k=item.dotId||'(chưa gán đợt)'; if(!byDot[k]) byDot[k]=[]; byDot[k].push(item); });
   const dotIds = Object.keys(byDot).sort((a,b)=>{
@@ -3755,18 +3765,20 @@ window.exportSuaChua = async function(){
     aoa.push(['Thời gian:', (d&&d.ngayBatDau?fmtDate(d.ngayBatDau):'')+(d&&d.ngayKetThuc?(' đến '+fmtDate(d.ngayKetThuc)):' (đang diễn ra)'),'','','Trạng thái:', d?d.trangThai:'']);
     merges.push({s:{r:aoa.length-1,c:1},e:{r:aoa.length-1,c:3}}); merges.push({s:{r:aoa.length-1,c:5},e:{r:aoa.length-1,c:NCOL-1}});
     aoa.push([]);
-    aoa.push(['STT','Hệ thống','Vị trí ống','Phương án','% còn lại','Trạng thái hạng mục','Ngày tạo','Ngày hoàn thành','Mã mối hàn','Loại','Đã cắt','Đã hàn','PAUT','Ngày hàn','Thợ hàn','Ghi chú']);
+    aoa.push(['STT','Hệ thống','Vị trí ống','Phương án','% còn lại','Trạng thái hạng mục','Ngày tạo','Ngày hoàn thành','Mã mối hàn','Loại','Đã cắt','Đã hàn','PAUT','Ngày hàn','Thợ hàn','Ghi chú','Cho phép thi công','Người cho phép','Thời gian cho phép']);
+    const hdrRow = aoa.length-1;
     let stt=1;
     items.forEach(item=>{
       const phuongAn = item.phuongAn || 'Cắt thay';
       if(isCatLike(phuongAn) && item.welds.length){
         item.welds.forEach(w=>{
-          aoa.push([stt++, item.heThong, item.id, phuongAn, item.phanTramConLai, item.trangThai, fmtDate(item.ngayTao), fmtDate(item.ngayHoanThanh), w.id, w.loai==='chinh_thuc'?'Chính thức':'Biện pháp', w.daCat?'X':'', w.daHan?'X':'', w.paut, w.ngayHan, w.thoHan, w.ghiChu]);
+          aoa.push([stt++, item.heThong, item.id, phuongAn, item.phanTramConLai, item.trangThai, fmtDate(item.ngayTao), fmtDate(item.ngayHoanThanh), w.id, w.loai==='chinh_thuc'?'Chính thức':'Biện pháp', w.daCat?'X':'', w.daHan?'X':'', w.paut, w.ngayHan, w.thoHan, w.ghiChu, ...scChoPhepCols(item)]);
         });
       } else {
-        aoa.push([stt++, item.heThong, item.id, phuongAn, item.phanTramConLai, item.trangThai, fmtDate(item.ngayTao), fmtDate(item.ngayHoanThanh), '', '', '', '', '', '', '', '']);
+        aoa.push([stt++, item.heThong, item.id, phuongAn, item.phanTramConLai, item.trangThai, fmtDate(item.ngayTao), fmtDate(item.ngayHoanThanh), '', '', '', '', '', '', '', '', ...scChoPhepCols(item)]);
       }
     });
+    const lastDataRow = aoa.length-1;
     aoa.push([]);
     aoa.push(['Tổng số hạng mục: '+items.length]); merges.push({s:{r:aoa.length-1,c:0},e:{r:aoa.length-1,c:NCOL-1}});
     aoa.push([]);
@@ -3776,8 +3788,9 @@ window.exportSuaChua = async function(){
       merges.push({s:{r:rIdx,c:4},e:{r:rIdx,c:7}});
       merges.push({s:{r:rIdx,c:8},e:{r:rIdx,c:NCOL-1}}); }
     const ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws['!cols'] = [{wch:5},{wch:14},{wch:26},{wch:11},{wch:10},{wch:16},{wch:12},{wch:12},{wch:14},{wch:11},{wch:8},{wch:8},{wch:12},{wch:11},{wch:12},{wch:20}];
+    ws['!cols'] = [{wch:5},{wch:14},{wch:26},{wch:11},{wch:10},{wch:16},{wch:12},{wch:12},{wch:14},{wch:11},{wch:8},{wch:8},{wch:12},{wch:11},{wch:12},{wch:20},{wch:10},{wch:18},{wch:17}];
     ws['!merges'] = merges;
+    ws['!autofilter'] = {ref: XLSX.utils.encode_range({s:{r:hdrRow,c:0},e:{r:lastDataRow,c:NCOL-1}})};
     let name = scSafeSheetName(d?d.ten:dotId);
     if(usedNames[name]){ usedNames[name]++; name = scSafeSheetName(name+' ('+usedNames[name]+')'); } else { usedNames[name]=1; }
     XLSX.utils.book_append_sheet(wb, ws, name);
@@ -5748,24 +5761,25 @@ window.exportDoanOngCatThay = async function(){
   rows.sort((a,b)=> ((a.d&&a.d.ten)||'').localeCompare((b.d&&b.d.ten)||'') || (a.i.toMay||'').localeCompare(b.i.toMay||'')
     || (a.i.heThong||'').localeCompare(b.i.heThong||'') || (a.i.thietBi||'').localeCompare(b.i.thietBi||'')
     || String(a.i.viTri||'').localeCompare(String(b.i.viTri||''),'vi',{numeric:true}) || String(a.i.lopOng||'').localeCompare(String(b.i.lopOng||''),'vi',{numeric:true}));
-  const NCOL = 11;
+  const NCOL = 13;
   const aoa = [];
   aoa.push(['DANH SÁCH ĐOẠN ỐNG CẮT THAY']);
   aoa.push(['NHIỆT ĐIỆN NGHI SƠN']);
   aoa.push(['Ngày xuất: '+fmtDate(todayStr())]);
   aoa.push([]);
-  aoa.push(['STT','Đợt sửa chữa','Tổ máy','Hệ thống','Thiết bị','Vị trí','Lớp ống','Số đoạn thay thế','Phương án','Trạng thái','Cho phép thi công']);
+  aoa.push(['STT','Đợt sửa chữa','Tổ máy','Hệ thống','Thiết bị','Vị trí','Lớp ống','Số đoạn thay thế','Phương án','Trạng thái','Cho phép thi công','Người cho phép','Thời gian cho phép']);
   let tong=0, tongChoPhep=0;
   rows.forEach(({i,d},idx)=>{
     const n = doanOngOf(i); tong+=n; if(i.choPhepThiCong) tongChoPhep+=n;
-    aoa.push([idx+1, d?d.ten:(i.dotId||''), i.toMay||(d?d.toMay:'')||'', i.heThong||'', i.thietBi||'', i.viTri||'', i.lopOng||'', n, i.phuongAn||'Cắt thay', i.trangThai||'', i.choPhepThiCong?'X':'']);
+    aoa.push([idx+1, d?d.ten:(i.dotId||''), i.toMay||(d?d.toMay:'')||'', i.heThong||'', i.thietBi||'', i.viTri||'', i.lopOng||'', n, i.phuongAn||'Cắt thay', i.trangThai||'', ...scChoPhepCols(i)]);
   });
   aoa.push(['','','','','','','Tổng cộng', tong]);
   aoa.push([]);
   aoa.push(['Tổng số vị trí: '+rows.length+' · Tổng số đoạn ống: '+tong+' (đã cho phép thi công: '+tongChoPhep+', chưa cho phép: '+(tong-tongChoPhep)+')']);
   const ws = XLSX.utils.aoa_to_sheet(aoa);
   ws['!merges'] = [0,1,2].map(r=>({s:{r,c:0},e:{r,c:NCOL-1}})).concat([{s:{r:aoa.length-1,c:0},e:{r:aoa.length-1,c:NCOL-1}}]);
-  ws['!cols'] = [{wch:5},{wch:28},{wch:8},{wch:18},{wch:16},{wch:8},{wch:8},{wch:10},{wch:22},{wch:14},{wch:10}];
+  ws['!cols'] = [{wch:5},{wch:28},{wch:8},{wch:18},{wch:16},{wch:8},{wch:8},{wch:10},{wch:22},{wch:14},{wch:10},{wch:18},{wch:17}];
+  ws['!autofilter'] = {ref: XLSX.utils.encode_range({s:{r:4,c:0},e:{r:4+rows.length,c:NCOL-1}})};
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'DoanOngCatThay');
   XLSX.writeFile(wb, 'danh-sach-doan-ong-cat-thay.xlsx');
@@ -5787,10 +5801,12 @@ window.exportScWeldList = async function(){
     'Hệ thống': item.heThong, 'Thiết bị': item.thietBi, 'Vị trí': item.viTri, 'Lớp ống': item.lopOng,
     'Mã hạng mục': item.id, 'Mã mối hàn': w.id, 'Loại': w.loai==='bien_phap'?'Biện pháp':'Chính thức',
     'Đã cắt': w.daCat?'X':'', 'Đã hàn': w.daHan?'X':'', 'PAUT': w.paut, 'Thợ hàn': w.thoHan,
-    'Ngày hàn': fmtDate(w.ngayHan), 'Ghi chú': w.ghiChu
+    'Ngày hàn': fmtDate(w.ngayHan), 'Ghi chú': w.ghiChu,
+    ...(([a,b,c])=>({'Cho phép thi công':a, 'Người cho phép':b, 'Thời gian cho phép':c}))(scChoPhepCols(item))
   }));
   const ws=XLSX.utils.json_to_sheet(data); const wb=XLSX.utils.book_new();
-  ws['!cols'] = [{wch:16},{wch:14},{wch:8},{wch:8},{wch:26},{wch:14},{wch:11},{wch:8},{wch:8},{wch:12},{wch:14},{wch:12},{wch:20}];
+  ws['!cols'] = [{wch:16},{wch:14},{wch:8},{wch:8},{wch:26},{wch:14},{wch:11},{wch:8},{wch:8},{wch:12},{wch:14},{wch:12},{wch:20},{wch:10},{wch:18},{wch:17}];
+  ws['!autofilter'] = {ref: ws['!ref']};
   XLSX.utils.book_append_sheet(wb,ws,'MoiHan'); XLSX.writeFile(wb,'danh-sach-moi-han-can-xu-ly.xlsx');
 };
 
