@@ -98,6 +98,72 @@ input[type=file]{display:none;}
 .module-tile-tag svg{width:21px;height:21px;}
 }
 .grid-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+/* ----- So do lo ----- */
+.sd-step{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0;}
+.sd-stepno{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+.sd-steplbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;min-width:64px;}
+.sd-chips{display:flex;gap:6px;flex-wrap:wrap;}
+.sd-chipbtn{background:var(--input-bg);border:1px solid var(--border);color:var(--text);border-radius:16px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;}
+.sd-chipbtn.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+.sd-sub{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45;}
+.sd-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;align-items:start;}
+.sd-mapcard{padding:10px;min-width:0;} .sd-side{min-width:0;}
+.sd-maphead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.sd-scale{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-family:var(--mono);}
+.sd-scale i{width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(229,72,77,.25),rgba(229,72,77,1));}
+.sd-map{position:relative;border-radius:6px;overflow:hidden;background:#fff;user-select:none;-webkit-user-select:none;}
+.sd-map img{display:block;width:100%;height:auto;pointer-events:none;}
+.sd-map .sd-noimg{display:none;padding:40px 16px;text-align:center;color:#555;font-size:13px;}
+.sd-map.noimg img{display:none;} .sd-map.noimg .sd-noimg{display:block;min-height:300px;}
+.sd-mk{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#fff;color:#174f9a;border:2px solid #174f9a;
+  font:700 12px/22px var(--mono);text-align:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35);z-index:1;}
+.sd-mk:hover{transform:translate(-50%,-50%) scale(1.12);}
+.sd-mk.sel{box-shadow:0 0 0 3px #fff,0 0 0 6px #174f9a;z-index:3;}
+.sd-mk.edit{cursor:grab;touch-action:none;background:#fff8d6;border-color:#a67c00;color:#5b4300;}
+.sd-mk.edit.sel{border-color:#174f9a;color:#174f9a;background:#fff;}
+.sd-mk.dragging{cursor:grabbing;opacity:.85;z-index:4;}
+.sd-cnt{position:absolute;top:-9px;right:-14px;background:#16232e;color:#fff;font-size:9.5px;line-height:14px;padding:0 4px;border-radius:7px;box-shadow:0 0 0 1.5px #fff;font-weight:700;}
+.sd-mklbl{position:absolute;left:50%;top:28px;transform:translateX(-50%);background:rgba(22,35,46,.88);color:#fff;font-family:system-ui,sans-serif;font-size:10.5px;font-weight:500;line-height:1.4;padding:1px 6px;border-radius:3px;white-space:nowrap;pointer-events:none;}
+.sd-so{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;border:1.5px solid var(--accent);color:var(--accent);font:700 11px var(--mono);margin-right:4px;vertical-align:1px;}
+.sd-legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12px;}
+.sd-legend div{padding:2px 0;} .sd-legend em{font-style:normal;color:var(--danger);font-family:var(--mono);font-size:11px;margin-left:4px;}
+.sd-li{padding:8px 0;border-bottom:1px solid var(--border-soft);font-size:13px;}
+.sd-li:last-child{border-bottom:none;}
+.sd-click{cursor:pointer;} .sd-click:hover{color:var(--accent);}
+.sd-badge{display:inline-block;font-size:11px;font-family:var(--mono);padding:1px 7px;border-radius:9px;background:var(--panel2);color:var(--text);margin-left:4px;}
+.sd-badge.bad{background:var(--danger-soft);color:var(--danger);}
+.sd-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.sd-kpis div{background:var(--input-bg);border-radius:6px;padding:8px 10px;}
+.sd-kpis span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+.sd-kpis b{font-size:18px;font-family:var(--mono);}
+.sd-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sd-rowsel td{background:var(--accent-soft);}
+.sd-maplist{max-height:460px;overflow:auto;border:1px solid var(--border-soft);border-radius:6px;padding:4px 10px;}
+.sd-sys{padding:8px 0;border-bottom:1px solid var(--border-soft);} .sd-sys:last-child{border-bottom:none;}
+.sd-sysh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:4px;}
+.sd-sysh .sd-bulk{margin-left:auto;font-size:12px;max-width:220px;}
+.sd-ganrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0 3px 14px;font-size:12.5px;}
+.sd-ganrow select{max-width:230px;font-size:12px;}
+.sd-ganrow.chua span{color:var(--warn);}
+.sd-own{color:var(--warn);font-size:11px;}
+@media (max-width:900px){ .sd-layout{grid-template-columns:minmax(0,1fr);} .sd-kpis{grid-template-columns:repeat(2,1fr);} .sd-two{grid-template-columns:1fr;} .sd-mk{width:22px;height:22px;font-size:10.5px;line-height:18px;} }
+.ov-charts{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-top:4px;}
+.ov-chart .lbl{margin-bottom:8px;}
+.ov-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:6px;}
+.ov-legend span{display:inline-flex;align-items:center;gap:6px;}
+.ov-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+.ov-legend i.ln{height:2px;width:16px;border-radius:1px;}
+.ov-legend i.dash{background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 9px);}
+.ov-svgwrap{overflow-x:auto;} @media (max-width:600px){ .ov-svgwrap svg{min-width:540px;} }
+.ov-note{font-size:11.5px;color:var(--dim);margin-top:6px;}
+.ov-hit{fill:transparent;cursor:crosshair;} .ov-hit:hover{fill:var(--text);fill-opacity:.07;}
+.ov-seg:hover{opacity:.85;}
+.ov-donut-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;}
+.ov-lgrid{flex:1;min-width:190px;display:grid;gap:6px;font-size:12.5px;}
+.ov-lrow{display:grid;grid-template-columns:12px 1fr auto 52px;align-items:center;gap:8px;color:var(--text);}
+.ov-lrow i{width:12px;height:12px;border-radius:3px;display:inline-block;}
+.ov-lrow b{font-family:var(--mono);font-weight:600;} .ov-lrow em{font-style:normal;color:var(--muted);text-align:right;font-family:var(--mono);font-size:11.5px;}
+@media (max-width:900px){ .ov-charts{grid-template-columns:1fr;} }
 .stat-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:15px;}
 .stat-card.clickable{cursor:pointer;transition:border-color .15s;text-align:left;width:100%;font-family:inherit;}
 .stat-card.clickable:hover{border-color:var(--accent-soft);}
@@ -319,6 +385,7 @@ const NAV = [
   {id:'nhatky',   tag:'NK', label:'Nhật ký thi công'},
   {id:'vattu',    tag:'VT', label:'Vật tư sử dụng'},
   {id:'history',  tag:'LS', label:'Lịch sử & xu hướng'},
+  {id:'sodo',     tag:'SĐ', label:'Sơ đồ lò'},
   {id:'analysis', tag:'PT', label:'Phân tích & khuyến nghị'},
   {id:'auditlog', tag:'NKTT', label:'Nhật ký thao tác', adminOnly:true},
   {id:'quantri',  tag:'QT',   label:'Quản trị (tài khoản & báo cáo)', adminOnly:true},
@@ -336,6 +403,7 @@ const NAV_ICONS = {
   nhatky: '<path d="M4 19.5V6a2 2 0 0 1 2-2h11l3 3v12.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19.5z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
   vattu: '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
   history: '<path d="M4 19h16"/><path d="M4 15l5-5 4 3 7-8"/><path d="M15 5h5v5"/>',
+  sodo: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M5 9h14M5 14h14M12 3v18"/><rect x="13.5" y="10.5" width="4" height="2.5" fill="currentColor"/>',
   analysis: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-5-5"/>',
   auditlog: '<path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9"/><path d="M8 3v4h4"/><path d="M18 2l4 4-9 9H9v-4z"/>',
   quantri: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 6v6M14 9h6"/>'
@@ -432,6 +500,7 @@ function taoMoiHanChinhThucMacDinh(displayId){
 
 let _dataVersion = 0; // tang moi lan du lieu thuc su thay doi qua persist() - dung de cache cac tinh toan nang (vd tab Lich su & xu huong)
 let state = {
+  soDoLoCfg: (()=>{ try{ return JSON.parse(localStorage.getItem('qlsc-so-do-lo')||'null'); }catch(_){ return null; } })(),
   session:null, authView:'login', authErr:'', theme:'dark',
   tab:'overview', loading:true, writeErrors:[], ovExpandedMetric:{}, ovSearchQuery:'', ovSearchExpandedKey:null,
   users:[], danhMuc:[], taiLieu:[], kiemTra:[], suaChua:[], dots:[], vatTu:[], nhatKy:[], hinhAnh:[], outbox:[],
@@ -1194,7 +1263,7 @@ function rowToSheetDict(kind, row){
     case 'cau_hinh': return {
       'Bot Token':row.bot_token, 'Chat ID cảnh báo dưới 70% (nhiều ID cách nhau bằng dấu phẩy)':row.chat_ids_canh_bao,
       'Chat ID báo cáo tổng hợp (nhiều ID cách nhau bằng dấu phẩy)':row.chat_ids_bao_cao, 'Kiểu lịch báo cáo tổng hợp (GIO hoặc NGAY)':row.kieu_lich,
-      'Số giờ mỗi lần gửi (nếu Kiểu lịch = GIO)':row.tan_suat_gio, 'Giờ gửi cố định hằng ngày HH:MM (nếu Kiểu lịch = NGAY)':row.gio_co_dinh, 'Key':row.key_value
+      'Số giờ mỗi lần gửi (nếu Kiểu lịch = GIO)':row.tan_suat_gio, 'Giờ gửi cố định hằng ngày HH:MM (nếu Kiểu lịch = NGAY)':row.gio_co_dinh, 'Key':row.key_value, 'Sơ đồ lò':row.so_do_lo
     };
     default: return row;
   }
@@ -1530,6 +1599,7 @@ function isUserActivelyEditing(){
   // dang go do trong form nay. Vi dien nhat ky thuong mat 10-15 phut (lau hon nhieu chu ky dong bo), dong
   // bo nen se render lai toan trang giua chung, xoa mat noi dung chua luu trong cac o nhap — day chinh la
   // nguyen nhan "dien nhat ky khong luu duoc" ma nguoi dung gap phai khi SUA lai nhat ky.
+  if(state.sd && state.sd.editing) return true; // dang thiet lap so do lo — khong tu render lai
   if(state.tab==='quantri') return true; // dang nhap cau hinh o modul Quan tri — khong tu render lai lam mat noi dung dang go
   if(state.nkEditingId) return true;
   if(state.nkApprovingId) return true;
@@ -1620,6 +1690,8 @@ async function syncFromSheetInBackground(){
   state.offlineNhatKy = await applyDefensive('nhatKy', all.nhat_ky, mapSheetNhatKy, 'nhat-ky', 'Nhật ký thi công (NhatKyThiCong)');
 
   state.telegram = mapSheetCauHinh(all.cau_hinh||[]);
+  { const sdRaw = (all.cau_hinh && all.cau_hinh[0]) ? all.cau_hinh[0]['Sơ đồ lò'] : null;
+    if(sdRaw && typeof sdRaw==='object'){ state.soDoLoCfg = sdRaw; try{ localStorage.setItem('qlsc-so-do-lo', JSON.stringify(sdRaw)); }catch(_){} } }
   state.offlineSheetNames = offlineSheetNames;
   state.syncing = false;
   state.lastSyncAt = new Date();
@@ -4500,9 +4572,329 @@ function renderTab(){
   if(state.tab==='nhatky') return renderNhatKy();
   if(state.tab==='vattu') return renderVatTu();
   if(state.tab==='history') return renderHistory();
+  if(state.tab==='sodo') return renderSoDo();
   if(state.tab==='analysis') return renderAnalysis();
   if(state.tab==='auditlog') return renderAuditLog();
   if(state.tab==='quantri') return renderQuanTri();
+}
+
+/* ---------- SƠ ĐỒ LÒ — các vùng đánh SỐ trên bản vẽ, bấm số để xem tóm tắt lịch sử kiểm tra/sửa chữa ---------- */
+// Anh nen la ban ve "So do kiem tra ong lo" (file so-do-lo.webp dat canh index.html). Moi vung la 1 SO dat tren
+// anh theo toa do % (tu co gian theo man hinh). Admin keo so den dung vi tri va khai bao moi Hệ thống / Thiết bị
+// trong Danh muc ky thuat thuoc SO nao. Cau hinh luu vao cot cau_hinh.so_do_lo (jsonb) de moi may dung chung.
+// Moi so lieu tinh ngay tren du lieu app da tai ve (khong goi them Supabase, khong ton Egress).
+const SD_IMG = 'so-do-lo.webp';
+const SD_DEFAULT_ZONES = [
+  {id:'mcx', so:1, ten:'Màn chắn xỉ', x:62.66, y:33.78},
+  {id:'qnvn', so:2, ten:'QNVN', x:75.37, y:31.49},
+  {id:'qntg7', so:3, ten:'QNTG – Tầng 7', x:67.77, y:37.76},
+  {id:'qntg6', so:4, ten:'QNTG – Tầng 6', x:67.77, y:43.84},
+  {id:'qntg5', so:5, ten:'QNTG – Tầng 5', x:67.77, y:52.88},
+  {id:'qnc1_7', so:6, ten:'QNC1 – Tầng 7', x:81.27, y:36.33},
+  {id:'qnc1_6', so:7, ten:'QNC1 – Tầng 6', x:81.27, y:43.84},
+  {id:'qnc1_5', so:8, ten:'QNC1 – Tầng 5', x:81.27, y:52.88},
+  {id:'qnc3', so:9, ten:'QNC3', x:35.8, y:41.05},
+  {id:'qnc2', so:10, ten:'QNC2', x:30.29, y:63.39},
+  {id:'osh45', so:11, ten:'Ống sinh hơi buồng lửa – Tầng 4.5', x:32.97, y:70.2},
+  {id:'osh4', so:12, ten:'Ống sinh hơi buồng lửa – Tầng 4', x:32.97, y:80.05},
+  {id:'bhqntg45', so:13, ten:'Bộ hâm QNTG – Tầng 4.5', x:74.42, y:72.98},
+  {id:'bhqntg4t', so:14, ten:'Bộ hâm QNTG – Tầng 4 trên', x:74.42, y:79.72},
+  {id:'bhqntg4d', so:15, ten:'Bộ hâm QNTG – Tầng 4 dưới', x:74.42, y:84.85},
+  {id:'bhqnc1_45', so:16, ten:'Bộ hâm QNC1 – Tầng 4.5', x:83.11, y:72.98},
+  {id:'bhqnc1_4t', so:17, ten:'Bộ hâm QNC1 – Tầng 4 trên', x:83.11, y:79.72},
+  {id:'bhqnc1_4d', so:18, ten:'Bộ hâm QNC1 – Tầng 4 dưới', x:83.11, y:84.85}
+];
+function sdState(){
+  if(!state.sd) state.sd = {toMay:'', year:'', zoneId:null, metric:'phatHien', editing:false, draft:null, cfgZoneId:null, saving:false};
+  return state.sd;
+}
+function sdClone(o){ return JSON.parse(JSON.stringify(o)); }
+// Chuan hoa cau hinh: {zones:[{id,so,ten,x,y}], gan:{"Hệ thống|Thiết bị": zoneId}}
+function sdNormCfg(cfg){
+  const out = {zones:[], gan:{}};
+  const zs = (cfg && Array.isArray(cfg.zones) && cfg.zones.length) ? cfg.zones : SD_DEFAULT_ZONES;
+  zs.forEach((z,i)=>{
+    const r = z.rect; // tuong thich ban thu nghiem truoc (khung chu nhat)
+    out.zones.push({id:z.id, so: z.so!=null ? z.so : i+1, ten:z.ten||('Vùng '+(i+1)),
+      x: z.x!=null ? z.x : (r ? r[0]+r[2]/2 : 50), y: z.y!=null ? z.y : (r ? r[1]+r[3]/2 : 50)});
+    (z.map||[]).forEach(m=>{ if(m.thietBi && m.thietBi!=='*') out.gan[m.heThong+'|'+m.thietBi] = z.id; });
+  });
+  if(cfg && cfg.gan) Object.assign(out.gan, cfg.gan);
+  return out;
+}
+function sdCfg(){ const sd=sdState(); return (sd.editing && sd.draft) ? sd.draft : sdNormCfg(state.soDoLoCfg); }
+function sdBuildIndex(cfg){
+  const ok = new Set(cfg.zones.map(z=>z.id));
+  return r=>{ const id = cfg.gan[(r.heThong||'')+'|'+(r.thietBi||'')]; return id && ok.has(id) ? [id] : []; };
+}
+// Danh sach Hệ thống -> Thiết bị: lay tu Danh muc ky thuat; bo sung to hop chi co trong Kiem tra/Sua chua
+function sdCombos(){
+  const dm = {}, khac = {};
+  (state.danhMuc||[]).forEach(r=>{ if(r.heThong){ (dm[r.heThong]=dm[r.heThong]||new Set()).add(r.thietBi||''); } });
+  [state.kiemTra, state.suaChua].forEach(arr=> (arr||[]).forEach(r=>{
+    if(!r.heThong) return; const t=r.thietBi||'';
+    if(!(dm[r.heThong] && dm[r.heThong].has(t))) (khac[r.heThong]=khac[r.heThong]||new Set()).add(t); }));
+  const toList = o=> Object.keys(o).sort((a,b)=>a.localeCompare(b,'vi')).map(h=>({heThong:h, thietBi:[...o[h]].sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}))}));
+  return {dm:toList(dm), khac:toList(khac)};
+}
+function sdYearOf(d){ return String((d&&d.ngayBatDau)||'').slice(0,4); }
+function sdPct(v){ const n=parseFloat(v); return isNaN(n)?null:n; }
+function sdStats(kt, sc){
+  const pipes = new Set(kt.map(k=>pipeKeyOf(k)));
+  const cat = sc.filter(s=>isCatLike(s.phuongAn||'Cắt thay') && doanOngOf(s)>0);
+  const catXong = cat.filter(s=>s.trangThai==='Hoàn thành');
+  let minPct = null; kt.forEach(k=>{ const p=sdPct(k.phanTramConLai); if(p!==null && (minPct===null||p<minPct)) minPct=p; });
+  return {ongKT:pipes.size, phatHien:sc.length, catThay:cat.length, catXong:catXong.length,
+    doanOngXong:catXong.reduce((a,s)=>a+doanOngOf(s),0),
+    hanPhu:sc.filter(s=>s.phuongAn==='Hàn phủ').length, hanPhuXong:sc.filter(s=>s.phuongAn==='Hàn phủ'&&s.trangThai==='Hoàn thành').length,
+    suaOp:sc.filter(s=>s.phuongAn==='Sửa ốp').length, suaOpXong:sc.filter(s=>s.phuongAn==='Sửa ốp'&&s.trangThai==='Hoàn thành').length,
+    minPct};
+}
+function sdTyLe(s){ return s.ongKT ? (s.catXong/s.ongKT*100) : null; }
+function sdFmtPct(v){ return v===null||v===undefined ? '—' : (v.toFixed(v<10?2:1)+'%'); }
+function sdZoneLbl(z){ return z.so+'. '+z.ten; }
+
+window.sdSet = function(key, val){
+  const sd = sdState(); sd[key] = val;
+  if(key==='toMay'){ sd.year=''; sd.zoneId=null; }
+  render();
+};
+window.sdPickZone = function(id){
+  const sd = sdState();
+  if(sd.editing){ sd.cfgZoneId = id; render(); return; }
+  sd.zoneId = (sd.zoneId===id) ? null : id; render();
+  setTimeout(()=>{ const el=document.getElementById('sd-panel'); if(el && window.innerWidth<900) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 30);
+};
+
+/* ----- Thiet lap (chi admin): keo so tren so do + gan Hệ thống/Thiết bị vao so ----- */
+window.sdStartEdit = function(){
+  if(!isAdminUser()){ noPermAlert(); return; }
+  const sd = sdState(); sd.editing = true; sd.draft = sdClone(sdNormCfg(state.soDoLoCfg));
+  sd.cfgZoneId = sd.draft.zones[0] ? sd.draft.zones[0].id : null; render();
+};
+window.sdCancelEdit = function(){
+  const sd = sdState(); if(!confirm('Hủy các thay đổi chưa lưu?')) return;
+  sd.editing=false; sd.draft=null; render();
+};
+window.sdResetDefault = function(){
+  const sd = sdState(); if(!confirm('Đưa danh sách số và vị trí các số về mặc định theo bản vẽ? Phần gán Hệ thống/Thiết bị vào các số mặc định vẫn được giữ.')) return;
+  sd.draft.zones = sdClone(SD_DEFAULT_ZONES); sd.cfgZoneId = sd.draft.zones[0].id; render();
+};
+function sdCfgZone(){ const sd=sdState(); return sd.draft ? sd.draft.zones.find(z=>z.id===sd.cfgZoneId)||null : null; }
+window.sdZoneField = function(id, field, val){
+  const sd=sdState(); const z=sd.draft.zones.find(x=>x.id===id); if(!z) return;
+  if(field==='so'){ const n=parseInt(val,10); if(isNaN(n)||n<1){ alert('Số phải là số nguyên dương.'); render(); return; }
+    if(sd.draft.zones.some(x=>x.id!==id && x.so===n)){ alert('Số '+n+' đã được dùng cho vùng khác.'); render(); return; }
+    z.so=n; render(); return; }
+  z[field]=String(val||'').trim(); render();
+};
+window.sdAddZone = function(){
+  const sd=sdState(); const so = Math.max(0,...sd.draft.zones.map(z=>z.so))+1;
+  const ten = prompt('Tên vùng cho số '+so+' (VD: QNC1 – Tầng 6 phía sau):'); if(ten===null) return;
+  const id = 'z'+Date.now().toString(36);
+  sd.draft.zones.push({id, so, ten:(ten||'Vùng '+so).trim(), x:50, y:50});
+  sd.cfgZoneId = id; render();
+  alert('Số '+so+' đã được đặt ở giữa sơ đồ — kéo số đến đúng vị trí trên bản vẽ.');
+};
+window.sdDeleteZone = function(id){
+  const sd=sdState(); const z=sd.draft.zones.find(x=>x.id===id); if(!z) return;
+  const n = Object.values(sd.draft.gan).filter(v=>v===id).length;
+  if(!confirm('Xóa số '+z.so+' ('+z.ten+')?'+(n?'\n'+n+' thiết bị đang gán vào số này sẽ trở về "chưa gán".':'')+'\n(Không ảnh hưởng dữ liệu kiểm tra/sửa chữa.)')) return;
+  sd.draft.zones = sd.draft.zones.filter(x=>x.id!==id);
+  Object.keys(sd.draft.gan).forEach(k=>{ if(sd.draft.gan[k]===id) delete sd.draft.gan[k]; });
+  if(sd.cfgZoneId===id) sd.cfgZoneId = sd.draft.zones[0]?sd.draft.zones[0].id:null; render();
+};
+window.sdGan = function(heThong, thietBi, zoneId){
+  const g = sdState().draft.gan, k = heThong+'|'+thietBi;
+  if(zoneId) g[k]=zoneId; else delete g[k];
+  render();
+};
+window.sdGanHeThong = function(heThong, zoneId){
+  if(zoneId===undefined || zoneId==='__') return;
+  const sd=sdState(); const grp = sdCombos(); const all = grp.dm.concat(grp.khac).filter(x=>x.heThong===heThong);
+  all.forEach(x=>x.thietBi.forEach(t=>{ const k=heThong+'|'+t; if(zoneId) sd.draft.gan[k]=zoneId; else delete sd.draft.gan[k]; }));
+  render();
+};
+// Keo so tren so do (chuot hoac ngon tay). Di chuyen < 4px thi coi nhu bam chon.
+window.sdMarkerDown = function(e, id){
+  const sd=sdState(); if(!sd.editing) return;
+  e.preventDefault(); e.stopPropagation();
+  const el = e.currentTarget, box = el.parentNode.getBoundingClientRect();
+  const sx=e.clientX, sy=e.clientY; let moved=false, nx=null, ny=null;
+  const move = ev=>{ if(!moved && Math.hypot(ev.clientX-sx, ev.clientY-sy)<4) return; moved=true;
+    nx = Math.min(99,Math.max(1,(ev.clientX-box.left)/box.width*100)); ny = Math.min(99,Math.max(1,(ev.clientY-box.top)/box.height*100));
+    el.style.left=nx+'%'; el.style.top=ny+'%'; el.classList.add('dragging'); };
+  const up = ()=>{ el.removeEventListener('pointermove',move); el.removeEventListener('pointerup',up); el.removeEventListener('pointercancel',up);
+    const z = sd.draft.zones.find(x=>x.id===id);
+    if(moved && z && nx!==null){ z.x=Math.round(nx*100)/100; z.y=Math.round(ny*100)/100; }
+    sd.cfgZoneId = id; render(); };
+  try{ el.setPointerCapture(e.pointerId); }catch(_){}
+  el.addEventListener('pointermove',move); el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+};
+window.sdSaveCfg = async function(){
+  if(!isAdminUser()){ noPermAlert(); return; }
+  const sd=sdState(); if(sd.saving) return;
+  const cfg = {zones: sd.draft.zones, gan: sd.draft.gan, capNhat: new Date().toISOString(), nguoiCapNhat: state.session?state.session.name:''};
+  sd.saving = true; render();
+  const r = await sbPatch('cau_hinh','id',1,{so_do_lo: cfg}, null);
+  sd.saving = false;
+  if(!r.ok){
+    alert('Không lưu được cấu hình sơ đồ: '+r.error+'\n\nNếu báo thiếu cột "so_do_lo", vào Supabase → SQL Editor chạy:\nalter table cau_hinh add column if not exists so_do_lo jsonb;');
+    render(); return;
+  }
+  state.soDoLoCfg = cfg; try{ localStorage.setItem('qlsc-so-do-lo', JSON.stringify(cfg)); }catch(_){}
+  sd.editing=false; sd.draft=null;
+  alert('Đã lưu cấu hình sơ đồ — các máy khác sẽ thấy sau lần đồng bộ tiếp theo.'); render();
+};
+
+function sdConfigPanel(){
+  const sd = sdState(); const d = sd.draft; const grp = sdCombos();
+  const zonesSorted = d.zones.slice().sort((a,b)=>a.so-b.so);
+  const demGan = {}; Object.values(d.gan).forEach(id=>demGan[id]=(demGan[id]||0)+1);
+  const zoneRows = zonesSorted.map(z=>`<tr class="${z.id===sd.cfgZoneId?'sd-rowsel':''}" onclick="if(event.target.tagName!=='INPUT'&&event.target.tagName!=='BUTTON')sdPickZone(${esc(JSON.stringify(z.id))})">
+      <td><input type="number" min="1" value="${z.so}" style="width:56px;" onchange="sdZoneField(${esc(JSON.stringify(z.id))},'so',this.value)"></td>
+      <td><input value="${esc(z.ten)}" style="width:100%;min-width:140px;" onchange="sdZoneField(${esc(JSON.stringify(z.id))},'ten',this.value)"></td>
+      <td style="text-align:center;">${demGan[z.id]||0}</td>
+      <td><button class="mini-btn" onclick="sdDeleteZone(${esc(JSON.stringify(z.id))})">Xóa</button></td></tr>`).join('');
+  const opts = (cur)=> `<option value="">— chưa gán —</option>`+zonesSorted.map(z=>`<option value="${esc(z.id)}" ${z.id===cur?'selected':''}>${esc(sdZoneLbl(z))}</option>`).join('');
+  const block = (list, ghiChu)=> list.map(g=>{
+    const rows = g.thietBi.map(t=>{ const cur = d.gan[g.heThong+'|'+t]||'';
+      return `<div class="sd-ganrow ${cur?'':'chua'}"><span>${esc(t||'(không có thiết bị)')}</span><select onchange="sdGan(${esc(JSON.stringify(g.heThong))},${esc(JSON.stringify(t))},this.value)">${opts(cur)}</select></div>`; }).join('');
+    return `<div class="sd-sys"><div class="sd-sysh"><b>${esc(g.heThong)}</b>${ghiChu?` <span class="sd-own">${ghiChu}</span>`:''}
+      <select class="sd-bulk" onchange="sdGanHeThong(${esc(JSON.stringify(g.heThong))},this.value)"><option value="__">Gán cả hệ thống vào số…</option>${opts('').replace('— chưa gán —','— bỏ gán tất cả —')}</select></div>${rows}</div>`;
+  }).join('');
+  const chuaGan = grp.dm.concat(grp.khac).reduce((a,g)=>a+g.thietBi.filter(t=>!d.gan[g.heThong+'|'+t]).length,0);
+  return `<div class="stat-card sd-cfg">
+    <div class="lbl">Thiết lập sơ đồ (Admin)</div>
+    <div class="settings-note" style="margin:8px 0 12px;"><b>Bước 1:</b> kéo các số trên bản vẽ đến đúng vị trí vùng; sửa số / tên vùng trong bảng dưới. <b>Bước 2:</b> với từng Hệ thống / Thiết bị trong Danh mục kỹ thuật, chọn số vùng tương ứng.</div>
+    <div class="section-label" style="margin-top:0;">Danh sách số vùng</div>
+    <div class="table-wrap" style="max-height:260px;overflow:auto;"><table class="dm"><thead><tr><th>Số</th><th>Tên vùng</th><th>Thiết bị đã gán</th><th></th></tr></thead><tbody>${zoneRows||'<tr><td colspan="4" style="text-align:center;color:var(--dim);">Chưa có số nào</td></tr>'}</tbody></table></div>
+    <div style="margin-top:8px;"><button class="btn-ghost" onclick="sdAddZone()">+ Thêm số</button></div>
+    <div class="section-label">Gán Hệ thống / Thiết bị → số vùng ${chuaGan?`<span class="sd-own" style="text-transform:none;letter-spacing:0;">· còn ${chuaGan} thiết bị chưa gán</span>`:''}</div>
+    <div class="sd-maplist">${block(grp.dm,'') || '<div class="empty">Danh mục kỹ thuật chưa có dữ liệu.</div>'}${grp.khac.length?`<div class="sd-sub" style="margin:10px 0 4px;">Có trong dữ liệu Kiểm tra/Sửa chữa nhưng <b>không có trong Danh mục kỹ thuật</b>:</div>`+block(grp.khac,'(ngoài danh mục)'):''}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+      <button class="btn" onclick="sdSaveCfg()" ${sd.saving?'disabled':''}>${sd.saving?'Đang lưu…':'💾 Lưu cấu hình'}</button>
+      <button class="btn-ghost" onclick="sdCancelEdit()">Hủy</button>
+      <button class="btn-ghost" onclick="sdResetDefault()">Đưa số về mặc định</button>
+    </div></div>`;
+}
+
+function sdZonePanel(zone, ctx){
+  const {kt, sc, dotsSel, allDotsTM, zoneOf, cfg} = ctx;
+  const inZ = r=> zoneOf(r).includes(zone.id);
+  const zKT = kt.filter(inZ), zSC = sc.filter(inZ);
+  const s = sdStats(zKT, zSC);
+  const ganList = Object.keys(cfg.gan).filter(k=>cfg.gan[k]===zone.id).sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
+  const mapTxt = ganList.length ? ganList.map(k=>{ const [h,t]=k.split('|'); return `<span class="tag-chip">${esc(h)} · ${esc(t||'—')}</span>`; }).join(' ')
+    : '<span style="color:var(--warn);">Chưa có Hệ thống/Thiết bị nào gán vào số này — Admin vào "Thiết lập sơ đồ".</span>';
+  const perDot = dotsSel.map(d=>{
+    const k = zKT.filter(r=>r.dotId===d.id), c = zSC.filter(r=>r.dotId===d.id); const st = sdStats(k,c);
+    return `<tr><td>${esc(d.ten)}</td><td>${fmtDate(d.ngayBatDau)}</td><td>${st.ongKT}</td><td>${st.phatHien}</td><td>${st.catXong}/${st.catThay}</td><td>${st.doanOngXong}</td><td>${st.hanPhuXong}/${st.hanPhu}</td><td>${st.suaOpXong}/${st.suaOp}</td><td>${sdFmtPct(st.minPct)}</td></tr>`;
+  }).join('');
+  const allIds = new Set(allDotsTM.map(d=>d.id));
+  const lan = {};
+  state.suaChua.filter(r=>allIds.has(r.dotId) && inZ(r)).forEach(r=>{ const k=pipeKeyOf(r); (lan[k]=lan[k]||[]).push(r); });
+  const lap = Object.values(lan).filter(a=>a.length>=2).sort((a,b)=>b.length-a.length).slice(0,10);
+  const lapHtml = lap.length ? lap.map(a=>{ const r=a[0];
+    const dts = uniq(a.map(x=>state.dots.find(y=>y.id===x.dotId)||{ten:x.dotId,ngayBatDau:''}).sort((p,q)=>(p.ngayBatDau||'').localeCompare(q.ngayBatDau||'')).map(d=>d.ten));
+    return `<div class="sd-li"><b>${esc(r.thietBi)} · ${esc(r.viTri)}/${esc(r.lopOng)}</b> <span class="sd-badge">${a.length} lần</span><div class="sd-sub">${esc(dts.join(' → '))}</div></div>`; }).join('')
+    : '<div class="sd-sub">Chưa có vị trí nào phải xử lý từ 2 lần trở lên.</div>';
+  const latest = {}; zKT.slice().sort((a,b)=>(a.ngay||'').localeCompare(b.ngay||'')).forEach(k=>latest[pipeKeyOf(k)]=k);
+  const low = Object.values(latest).filter(k=>sdPct(k.phanTramConLai)!==null).sort((a,b)=>sdPct(a.phanTramConLai)-sdPct(b.phanTramConLai)).slice(0,5);
+  const lowHtml = low.length ? low.map(k=>`<div class="sd-li"><b>${esc(k.thietBi)} · ${esc(k.viTri)}/${esc(k.lopOng)}</b> <span class="sd-badge ${sdPct(k.phanTramConLai)<=70?'bad':''}">${esc(k.phanTramConLai)}%</span><div class="sd-sub">${fmtDate(k.ngay)}${k.ngoaiDang&&k.ngoaiDang!=='Bình thường'?' · '+esc(k.ngoaiDang):''}</div></div>`).join('') : '<div class="sd-sub">Chưa có số đo chiều dày.</div>';
+  return `<div class="stat-card" id="sd-panel">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;"><div><div class="lbl">Vùng đã chọn</div><div style="font-size:17px;font-weight:700;margin-top:4px;"><span class="sd-so">${zone.so}</span> ${esc(zone.ten)}</div></div>
+      <button class="btn-ghost" onclick="sdPickZone(${esc(JSON.stringify(zone.id))})" style="padding:4px 10px;">✕</button></div>
+    <div style="margin:8px 0 12px;display:flex;gap:6px;flex-wrap:wrap;">${mapTxt}</div>
+    <div class="sd-kpis">
+      <div><span>Ống đã kiểm tra</span><b>${s.ongKT}</b></div>
+      <div><span>Hạng mục phát hiện</span><b>${s.phatHien}</b></div>
+      <div><span>Cắt thay xong / tổng</span><b>${s.catXong}/${s.catThay}</b></div>
+      <div><span>Đoạn ống đã thay</span><b>${s.doanOngXong}</b></div>
+      <div><span>Tỷ lệ thay</span><b>${sdFmtPct(sdTyLe(s))}</b></div>
+      <div><span>% còn lại thấp nhất</span><b>${sdFmtPct(s.minPct)}</b></div>
+    </div>
+    <div class="section-label" style="margin-top:14px;">Theo từng đợt</div>
+    <div class="table-wrap"><table class="dm"><thead><tr><th>Đợt</th><th>Bắt đầu</th><th>Ống KT</th><th>Phát hiện</th><th>Cắt thay</th><th>Đoạn ống</th><th>Hàn phủ</th><th>Sửa ốp</th><th>% thấp nhất</th></tr></thead><tbody>${perDot||'<tr><td colspan="9" style="text-align:center;color:var(--dim);">Không có đợt nào</td></tr>'}</tbody></table></div>
+    <div class="sd-two">
+      <div><div class="section-label">Vị trí xử lý nhiều lần (toàn bộ lịch sử)</div>${lapHtml}</div>
+      <div><div class="section-label">% còn lại thấp nhất</div>${lowHtml}</div>
+    </div></div>`;
+}
+
+function renderSoDo(){
+  const sd = sdState();
+  const toMayList = uniq(state.dots.map(d=>d.toMay).filter(Boolean)).sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
+  if(!sd.toMay || !toMayList.includes(sd.toMay)){
+    // mac dinh: to may cua dot moi nhat (thuong la dot dang lam)
+    const moiNhat = state.dots.filter(d=>d.toMay).sort((a,b)=>(b.ngayBatDau||'').localeCompare(a.ngayBatDau||''))[0];
+    sd.toMay = moiNhat ? moiNhat.toMay : (toMayList[0]||''); }
+  const allDotsTM = state.dots.filter(d=>d.toMay===sd.toMay).sort((a,b)=>(a.ngayBatDau||'').localeCompare(b.ngayBatDau||''));
+  const years = uniq(allDotsTM.map(sdYearOf).filter(Boolean)).sort().reverse();
+  if(sd.year && sd.year!=='all' && !years.includes(sd.year)) sd.year='';
+  if(!sd.year) sd.year = years[0]||'all';
+  const dotsSel = sd.year==='all' ? allDotsTM : allDotsTM.filter(d=>sdYearOf(d)===sd.year);
+  const ids = new Set(dotsSel.map(d=>d.id));
+  const kt = state.kiemTra.filter(r=>ids.has(r.dotId));
+  const sc = state.suaChua.filter(r=>ids.has(r.dotId));
+  const cfg = sdCfg(); const zones = cfg.zones.slice().sort((a,b)=>a.so-b.so); const zoneOf = sdBuildIndex(cfg);
+  const tong = sdStats(kt, sc);
+  const zs = {}; zones.forEach(z=>zs[z.id]={kt:[],sc:[]});
+  kt.forEach(r=>zoneOf(r).forEach(id=>zs[id]&&zs[id].kt.push(r)));
+  sc.forEach(r=>zoneOf(r).forEach(id=>zs[id]&&zs[id].sc.push(r)));
+  const zStat = {}; zones.forEach(z=>zStat[z.id]=sdStats(zs[z.id].kt, zs[z.id].sc));
+  const val = id=> sd.metric==='catXong' ? zStat[id].catXong : zStat[id].phatHien;
+  const vmax = Math.max(1, ...zones.map(z=>val(z.id)));
+  const top3 = zones.filter(z=>val(z.id)>0).sort((a,b)=>val(b.id)-val(a.id)).slice(0,3);
+  const chuaGan = kt.filter(r=>!zoneOf(r).length);
+  const chuaGanCombos = uniq(chuaGan.map(r=>r.heThong+' · '+(r.thietBi||'—')));
+  const editing = sd.editing;
+
+  const chips = (list, cur, key, lbl)=> list.map(v=>`<button class="sd-chipbtn ${v===cur?'on':''}" onclick="sdSet('${key}', ${esc(JSON.stringify(v))})">${esc(lbl?lbl(v):v)}</button>`).join('');
+  const markers = zones.map(z=>{
+    const v = val(z.id), t = v/vmax; const sel = editing ? z.id===sd.cfgZoneId : z.id===sd.zoneId;
+    const st = zStat[z.id];
+    const tip = editing ? `Số ${z.so}: ${z.ten} — kéo để di chuyển` : `Số ${z.so}: ${z.ten} — ${st.phatHien} hạng mục phát hiện · cắt thay xong ${st.catXong}/${st.catThay} · ${st.ongKT} ống kiểm tra`;
+    const bg = (!editing && v>0) ? `background:rgba(229,72,77,${(0.25+0.75*t).toFixed(2)});color:${t>0.45?'#fff':'#16232e'};border-color:#b3171d;` : '';
+    const evt = editing ? `onpointerdown="sdMarkerDown(event, ${esc(JSON.stringify(z.id))})"` : `onclick="sdPickZone(${esc(JSON.stringify(z.id))})"`;
+    return `<div class="sd-mk ${sel?'sel':''} ${editing?'edit':''}" style="left:${z.x}%;top:${z.y}%;${bg}" ${evt} title="${esc(tip)}">${z.so}${!editing&&v>0?`<span class="sd-cnt">${v}</span>`:''}${editing&&sel?`<span class="sd-mklbl">${esc(z.ten)}</span>`:''}</div>`;
+  }).join('');
+  const selZone = !editing && sd.zoneId ? zones.find(z=>z.id===sd.zoneId) : null;
+  const side = editing ? sdConfigPanel()
+    : selZone ? sdZonePanel(selZone, {kt, sc, dotsSel, allDotsTM, zoneOf, cfg})
+    : `<div class="stat-card"><div class="lbl">Vùng hư hỏng nhiều nhất ${sd.year==='all'?'(tất cả các năm)':'năm '+esc(sd.year)}</div>
+        ${top3.length ? top3.map((z,i)=>{ const st=zStat[z.id]; return `<div class="sd-li sd-click" onclick="sdPickZone(${esc(JSON.stringify(z.id))})"><b><span class="sd-so">${z.so}</span> ${esc(z.ten)}</b> <span class="sd-badge bad">${st.phatHien} hạng mục</span><div class="sd-sub">Cắt thay xong ${st.catXong}/${st.catThay} · ${st.doanOngXong} đoạn ống · tỷ lệ thay ${sdFmtPct(sdTyLe(st))}</div></div>`; }).join('') : '<div class="sd-sub" style="margin-top:8px;">Chưa có hạng mục sửa chữa nào trong phạm vi đã chọn.</div>'}
+        <div class="section-label">Chú giải số vùng</div>
+        <div class="sd-legend">${zones.map(z=>`<div class="sd-click" onclick="sdPickZone(${esc(JSON.stringify(z.id))})"><span class="sd-so">${z.so}</span> ${esc(z.ten)} <em>${val(z.id)||''}</em></div>`).join('')}</div>
+        <div class="settings-note" style="margin-top:12px;">👆 Bấm vào một số trên sơ đồ để xem tóm tắt lịch sử kiểm tra – sửa chữa của vùng đó.</div></div>`;
+
+  return `<div class="page-head"><div><div class="page-eyebrow">Sơ đồ kiểm tra ống lò · NMNĐ Nghi Sơn</div><div class="page-title">Sơ đồ lò</div></div>
+    ${isAdminUser() && !editing ? `<button class="btn-ghost" onclick="sdStartEdit()">⚙️ Thiết lập sơ đồ</button>` : ''}</div>
+  <div class="form-panel" style="padding:12px 16px;">
+    <div class="sd-step"><span class="sd-stepno">1</span><span class="sd-steplbl">Tổ máy</span><div class="sd-chips">${chips(toMayList, sd.toMay, 'toMay') || '<span class="sd-sub">Chưa có đợt nào</span>'}</div></div>
+    <div class="sd-step"><span class="sd-stepno">2</span><span class="sd-steplbl">Năm</span><div class="sd-chips">${chips(years, sd.year, 'year')}${chips(['all'], sd.year, 'year', ()=> 'Tất cả các năm')}</div></div>
+  </div>
+  <div class="grid-cards" style="margin-top:14px;margin-bottom:14px;">
+    <div class="stat-card"><div class="lbl">Số lần dừng máy (đợt)</div><div class="val">${dotsSel.length}</div><div class="sd-sub">${esc(dotsSel.map(d=>d.ten).join(' · ')) || '—'}</div></div>
+    <div class="stat-card"><div class="lbl">Ống đã kiểm tra</div><div class="val">${tong.ongKT}</div><div class="sd-sub">${tong.phatHien} hạng mục phát hiện cần xử lý</div></div>
+    <div class="stat-card"><div class="lbl">Cắt thay (vị trí xong/tổng)</div><div class="val">${tong.catXong}<span style="color:var(--dim);">/${tong.catThay}</span></div><div class="sd-sub">${tong.doanOngXong} đoạn ống đã thay · hàn phủ ${tong.hanPhuXong}/${tong.hanPhu} · sửa ốp ${tong.suaOpXong}/${tong.suaOp}</div></div>
+    <div class="stat-card"><div class="lbl">Tỷ lệ thay</div><div class="val">${sdFmtPct(sdTyLe(tong))}</div><div class="sd-sub">= vị trí đã cắt thay / ống đã kiểm tra</div></div>
+  </div>
+  ${chuaGan.length && !editing ? `<div class="settings-note" style="margin-bottom:12px;border-left:3px solid var(--warn);padding-left:10px;">⚠️ ${chuaGan.length} bản ghi kiểm tra thuộc thiết bị chưa gán số vùng (${esc(chuaGanCombos.slice(0,6).join('; '))}${chuaGanCombos.length>6?'…':''}).${isAdminUser()?' Bấm "Thiết lập sơ đồ" để gán.':' Liên hệ Admin để khai báo.'}</div>` : ''}
+  <div class="sd-layout">
+    <div class="stat-card sd-mapcard">
+      ${editing ? `<div class="sd-sub" style="margin:0 0 8px;">✋ Kéo các số đến đúng vị trí vùng trên bản vẽ. Số đang chọn được viền xanh.</div>` : `<div class="sd-maphead"><div class="sd-chips">
+          <button class="sd-chipbtn ${sd.metric==='phatHien'?'on':''}" onclick="sdSet('metric','phatHien')">Tô màu theo hạng mục phát hiện</button>
+          <button class="sd-chipbtn ${sd.metric==='catXong'?'on':''}" onclick="sdSet('metric','catXong')">Theo vị trí đã cắt thay</button></div>
+        <div class="sd-scale"><span>0</span><i></i><span>${vmax}</span></div></div>`}
+      <div class="sd-map ${editing?'editing':''}">
+        <img src="${SD_IMG}" alt="Sơ đồ kiểm tra ống lò" draggable="false" onerror="this.parentNode.classList.add('noimg')">
+        <div class="sd-noimg">Không tải được ảnh sơ đồ (${SD_IMG}). Kiểm tra file đã được đưa lên GitHub cùng index.html chưa.</div>
+        ${markers}
+      </div>
+    </div>
+    <div class="sd-side">${side}</div>
+  </div>`;
 }
 
 /* ---------- NHẬT KÝ THAO TÁC (AUDIT LOG) — chỉ admin xem được ---------- */
@@ -5020,9 +5412,83 @@ function renderDotDashboard(dotId){
       ${yeuCauHtml}
     </div>
     ${isOneOf('welds') ? renderOvMetricDetail(dot.id, s) : ''}
+    <div class="ov-charts">${ovWeldTrendHtml(s)}${ovThicknessDonutHtml(s)}</div>
     <div class="section-label" style="margin-top:16px;">Vật tư đã sử dụng</div>
     <div class="table-wrap"><table class="dm"><thead><tr><th>Tên vật tư</th><th>Tổng số lượng</th><th>Đơn vị</th></tr></thead><tbody>${vtRows||'<tr><td colspan="3" style="text-align:center;color:var(--dim);padding:14px;">Chưa có dữ liệu</td></tr>'}</tbody></table></div>
   </div>`;
+}
+/* ---------- Bieu do Tong quan: xu huong toc do han theo ngay + phan bo % chieu day con lai ---------- */
+// Ve bang SVG thuan (khong nap thu vien ngoai) — mau lay tu bien CSS cua theme nen tu dung sang/toi.
+function ovDayList(fromStr, toStr){
+  const out=[]; let t=Date.UTC(+fromStr.slice(0,4), +fromStr.slice(5,7)-1, +fromStr.slice(8,10));
+  const end=Date.UTC(+toStr.slice(0,4), +toStr.slice(5,7)-1, +toStr.slice(8,10));
+  while(t<=end){ out.push(new Date(t).toISOString().slice(0,10)); t+=86400000; }
+  return out;
+}
+function ovWeldTrendHtml(s){
+  const counts={}; let khongNgay=0;
+  s.weldRows.forEach(r=>{ if(!r.weld.daHan) return; const d=String(r.weld.ngayHan||'').slice(0,10);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){ khongNgay++; return; } counts[d]=(counts[d]||0)+1; });
+  const ngayCo = Object.keys(counts).sort();
+  if(!ngayCo.length) return `<div class="stat-card ov-chart"><div class="lbl">Tốc độ hàn theo ngày</div><div class="empty" style="padding:24px 0;">Chưa có mối hàn nào ghi nhận ngày hàn.</div></div>`;
+  const today=todayStr(); const last = ngayCo[ngayCo.length-1]>today ? ngayCo[ngayCo.length-1] : today;
+  let days=ovDayList(ngayCo[0], last); const MAXD=45; const catBot = days.length>MAXD; if(catBot) days=days.slice(-MAXD);
+  const vals=days.map(d=>counts[d]||0);
+  const avg=vals.map((_,i)=>{ const a=vals.slice(Math.max(0,i-6),i+1); return a.reduce((x,y)=>x+y,0)/a.length; });
+  const req = s.yeuCau && !s.yeuCau.qua_han && s.yeuCau.requiredSpeed ? s.yeuCau.requiredSpeed : null;
+  const W=640,H=230,L=40,R=12,T=14,B=34, pw=W-L-R, ph=H-T-B;
+  let vmax=Math.max(...vals, req||0, 1)*1.08; { const st=Math.pow(10,Math.floor(Math.log10(vmax))); const m=vmax/st; vmax=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*st; if(vmax<4) vmax=4; }
+  const n=days.length, bw=pw/n, y=v=>T+ph-(v/vmax)*ph;
+  const fmtD=d=>d.slice(8,10)+'/'+d.slice(5,7);
+  let g='';
+  for(let i=0;i<=4;i++){ const v=vmax*i/4, yy=y(v).toFixed(1);
+    g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" style="stroke:var(--border-soft);stroke-width:1"/><text x="${L-6}" y="${(+yy+3.5).toFixed(1)}" text-anchor="end" style="fill:var(--dim);font-size:10px">${Math.round(v)}</text>`; }
+  const labEvery=Math.ceil(n/10);
+  let bars='', hits='';
+  days.forEach((d,i)=>{ const x=L+i*bw, w=Math.max(2,bw-2), v=vals[i];
+    if(v>0){ const yy=y(v), hh=T+ph-yy; const r=Math.min(4,w/2,hh);
+      bars+=`<path d="M${(x+1).toFixed(1)},${(T+ph).toFixed(1)} V${(yy+r).toFixed(1)} Q${(x+1).toFixed(1)},${yy.toFixed(1)} ${(x+1+r).toFixed(1)},${yy.toFixed(1)} H${(x+1+w-r).toFixed(1)} Q${(x+1+w).toFixed(1)},${yy.toFixed(1)} ${(x+1+w).toFixed(1)},${(yy+r).toFixed(1)} V${(T+ph).toFixed(1)} Z" style="fill:var(--accent)"/>`; }
+    hits+=`<rect class="ov-hit" x="${x.toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ph}"><title>${fmtD(d)}/${d.slice(0,4)}: ${v} mối hàn · TB 7 ngày ${avg[i].toFixed(1)}/ngày</title></rect>`;
+    if(i%labEvery===0 || i===n-1) g+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-B+16}" text-anchor="middle" style="fill:var(--dim);font-size:10px">${fmtD(d)}</text>`; });
+  const line = avg.map((v,i)=>(i?'L':'M')+(L+i*bw+bw/2).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+  const reqLine = req ? `<line x1="${L}" x2="${W-R}" y1="${y(req).toFixed(1)}" y2="${y(req).toFixed(1)}" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 4"/>` : '';
+  const tong = vals.reduce((a,b)=>a+b,0), maxNgay = days[vals.indexOf(Math.max(...vals))];
+  const legend = `<div class="ov-legend"><span><i style="background:var(--accent)"></i>Mối hàn/ngày</span><span><i class="ln" style="background:var(--text)"></i>Trung bình 7 ngày</span>${req?`<span><i class="ln dash"></i>Cần ${req.toFixed(1)} mối/ngày để kịp hạn</span>`:''}</div>`;
+  return `<div class="stat-card ov-chart"><div class="lbl">Tốc độ hàn theo ngày (mối hàn Cắt thay đã cho phép thi công)</div>${legend}
+    <div class="ov-svgwrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ số mối hàn theo ngày" style="width:100%;height:auto;display:block;">${g}${bars}${reqLine}<path d="${line}" style="fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round"/>${hits}</svg></div>
+    <div class="ov-note">${n} ngày${catBot?' gần nhất':''} · ${tong} mối hàn · cao nhất ${Math.max(...vals)} mối (${fmtD(maxNgay)})${khongNgay?` · ${khongNgay} mối đã hàn chưa có ngày hàn, không vẽ`:''}</div></div>`;
+}
+function ovArc(cx,cy,r0,r1,a0,a1){
+  const p=(r,a)=>[(cx+r*Math.sin(a)).toFixed(2),(cy-r*Math.cos(a)).toFixed(2)];
+  const big=(a1-a0)>Math.PI?1:0; const [x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);
+  return `M${x0},${y0} A${r1},${r1} 0 ${big} 1 ${x1},${y1} L${x2},${y2} A${r0},${r0} 0 ${big} 0 ${x3},${y3} Z`;
+}
+function ovThicknessDonutHtml(s){
+  const bins=[
+    {lbl:'≤ 70% (đến ngưỡng thay)', col:'var(--danger)', test:v=>v<=70},
+    {lbl:'70 – 80%', col:'var(--warn)', test:v=>v>70&&v<=80},
+    {lbl:'80 – 90%', col:'var(--accent)', test:v=>v>80&&v<=90},
+    {lbl:'> 90%', col:'var(--good)', test:v=>v>90},
+    {lbl:'Chưa có số đo chiều dày', col:'var(--dim)', test:null}];
+  const cnt=bins.map(()=>0);
+  s.pipeRows.forEach(k=>{ const raw=k.phanTramConLai; const v=parseFloat(raw);
+    if(raw===''||raw==null||isNaN(v)){ cnt[4]++; return; } cnt[bins.findIndex(b=>b.test&&b.test(v))]++; });
+  const tot=cnt.reduce((a,b)=>a+b,0);
+  if(!tot) return `<div class="stat-card ov-chart"><div class="lbl">Phân bố % chiều dày còn lại</div><div class="empty" style="padding:24px 0;">Chưa có dữ liệu kiểm tra.</div></div>`;
+  const cx=100,cy=100,r1=92,r0=60; let a=0, segs='';
+  cnt.forEach((c,i)=>{ if(!c) return; const da=c/tot*2*Math.PI; const pct=(c/tot*100).toFixed(1);
+    const tip=`<title>${bins[i].lbl}: ${c} ống (${pct}%)</title>`;
+    segs += da>=2*Math.PI-1e-6
+      ? `<circle cx="${cx}" cy="${cy}" r="${(r0+r1)/2}" style="fill:none;stroke:${bins[i].col};stroke-width:${r1-r0}">${tip}</circle>`
+      : `<path class="ov-seg" d="${ovArc(cx,cy,r0,r1,a,a+da)}" style="fill:${bins[i].col};stroke:var(--panel);stroke-width:2">${tip}</path>`;
+    a+=da; });
+  const pctThay=(cnt[0]/tot*100).toFixed(1);
+  const legend=bins.map((b,i)=>`<div class="ov-lrow"><i style="background:${b.col}"></i><span>${b.lbl}</span><b>${cnt[i]}</b><em>${(cnt[i]/tot*100).toFixed(1)}%</em></div>`).join('');
+  return `<div class="stat-card ov-chart"><div class="lbl">Phân bố % chiều dày còn lại (lần đo mới nhất mỗi ống)</div>
+    <div class="ov-donut-wrap"><svg viewBox="0 0 200 200" role="img" aria-label="Biểu đồ tròn phân bố phần trăm chiều dày còn lại" style="width:100%;max-width:190px;height:auto;flex:none;">${segs}
+      <text x="100" y="96" text-anchor="middle" style="fill:var(--text);font-size:26px;font-weight:700">${pctThay}%</text>
+      <text x="100" y="116" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">≤ 70% / ${tot} ống</text></svg>
+    <div class="ov-lgrid">${legend}</div></div></div>`;
 }
 window.setOvMode = v => { state.ovMode=v; state.ovYear=null; state.ovDot=null; render(); };
 window.setOvYear = v => { state.ovYear=v; state.ovDot=null; render(); };
