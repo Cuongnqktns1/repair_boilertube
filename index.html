@@ -1723,8 +1723,11 @@ window.addDot = async function(){
 };
 window.closeDot = async function(id){
   if(!can('dot')){ noPermAlert(); return; }
-  if(!confirm('Đóng đợt này? Sau khi đóng, dữ liệu của đợt sẽ được xem là đã hoàn thành và chuyển sang lịch sử — các lần đo tiếp theo tại cùng vị trí (nếu có, thuộc đợt mới) sẽ được tính là chu kỳ mới, không nối tiếp xu hướng cũ.')) return;
   const d = state.dots.find(x=>x.id===id); if(!d) return;
+  const chuaXong = state.suaChua.filter(s=>s.dotId===id && s.trangThai!=='Hoàn thành').length;
+  if(!confirm('Đóng đợt "'+d.ten+'"?\n\nSau khi đóng: KHÔNG sửa chữa gì thêm trong đợt này, toàn bộ dữ liệu chuyển vào Lịch sử.'
+    +(chuaXong ? ('\n\n⚠️ Còn '+chuaXong+' hạng mục chưa hoàn thành — các hạng mục này giữ nguyên ở đợt cũ, KHÔNG chuyển sang đợt sau. Nếu đợt sau kiểm tra phát hiện lại thì sẽ tạo hạng mục mới thuộc đợt sau.') : '')
+    +'\n\nCác lần đo tiếp theo tại cùng vị trí (thuộc đợt mới) sẽ tính riêng cho đợt mới.')) return;
   d.trangThai='Đã hoàn thành'; d.ngayKetThuc=todayStr();
   await persist('dots', state.dots, true);
   syncToSheet('dot', d);
@@ -3350,11 +3353,21 @@ async function syncSuaChua(){
   });
   Object.keys(byPipe).forEach(key=>{
     const history = byPipe[key].slice().sort((a,b)=>a.ngay.localeCompare(b.ngay));
-    const existingItems = state.suaChua.filter(s=>s.pipeKey===key).sort((a,b)=>a.chuKy-b.chuKy);
+    // QUY TAC DOT (theo yeu cau): dot DA DONG = khong sua chua gi them, chuyen vao lich su — ket qua kiem tra
+    // thuoc dot da dong KHONG con sinh/cap nhat hang muc nao nua. Neu dot sau phat hien lai va sua thi ghi nhan
+    // hoan toan vao dot sau (hang muc moi), KHONG ghi gi vao dot cu.
+    const dotOf = id=>state.dots.find(d=>d.id===id);
+    const dotDaDong = id=>{ const d=dotOf(id); return !!(d && d.trangThai==='Đã hoàn thành'); };
+    const dotStart = id=>{ const d=dotOf(id); return (d&&d.ngayBatDau)||''; };
+    const existingItems = state.suaChua.filter(s=>s.pipeKey===key)
+      .sort((a,b)=>(a.chuKy-b.chuKy) || dotStart(a.dotId).localeCompare(dotStart(b.dotId)));
     const lastItem = existingItems.length ? existingItems[existingItems.length-1] : null;
     // nếu chu kỳ trước đã hoàn thành (đã thay ống), chỉ xét các lần đo SAU ngày hoàn thành đó — không nối tiếp xu hướng ống cũ
     const cycleStart = (lastItem && lastItem.trangThai==='Hoàn thành' && lastItem.ngayHoanThanh) ? lastItem.ngayHoanThanh : null;
-    const relevant = cycleStart ? history.filter(h=>h.ngay > cycleStart) : history;
+    // - Bo qua ket qua kiem tra thuoc dot da dong.
+    // - Sua loi "Chu ky 2" tu sinh: ket qua kiem tra CUNG DOT voi lan thay ong luon la so do cua ONG CU (du ngay
+    //   bi ghi de ve sau do nhap bo sung), nen chi tinh chu ky moi tu ket qua kiem tra cua DOT KHAC.
+    const relevant = history.filter(h=>!dotDaDong(h.dotId) && (!cycleStart || (h.ngay > cycleStart && h.dotId!==lastItem.dotId)));
     if(relevant.length===0) return;
     const latest = relevant[relevant.length-1];
     // Đẩy sang Sửa chữa khi HOẶC chiều dày còn lại (số THẬT, không rỗng) ≤70%, HOẶC ngoại dạng quan sát
@@ -3369,11 +3382,23 @@ async function syncSuaChua(){
     const pctValid = pctRaw!=='' && pctRaw!==undefined && pctRaw!==null && !isNaN(pctNum);
     const pctTrigger = pctValid && pctNum<=70;
     if(!pctTrigger && !ngoaiDangBatThuong) return;
-    let activeItem = (lastItem && lastItem.trangThai!=='Hoàn thành') ? lastItem : null;
+    // Chi dung tiep hang muc dang do neu no thuoc CUNG DOT voi ket qua kiem tra moi nhat. Hang muc do cua dot
+    // khac (dot cu) giu nguyen o dot cu — dot moi tao hang muc rieng cua minh.
+    let activeItem = (lastItem && lastItem.trangThai!=='Hoàn thành' && lastItem.dotId===latest.dotId) ? lastItem : null;
     if(!activeItem){
-      const chuKy = (lastItem ? lastItem.chuKy : 0) + 1;
+      // Chu ky = so lan THAY ONG: chi tang khi hang muc truoc da Hoan thanh; hang muc dot cu chua lam thi
+      // ong van la ong cu, giu nguyen chu ky.
+      const chuKy = lastItem ? (lastItem.trangThai==='Hoàn thành' ? lastItem.chuKy+1 : lastItem.chuKy) : 1;
       const idBase = (latest.toMay?latest.toMay+' · ':'')+latest.heThong+' - '+latest.thietBi+' - '+latest.viTri+' - '+latest.lopOng;
-      const displayId = idBase + (chuKy>1 ? (' (Chu kỳ '+chuKy+')') : '');
+      let displayId = idBase + (chuKy>1 ? (' (Chu kỳ '+chuKy+')') : '');
+      // Ma hang muc phai duy nhat: neu trung voi hang muc cua dot cu thi gan them thang/nam bat dau cua dot moi.
+      if(state.suaChua.some(s=>s.id===displayId)){
+        const bd = dotStart(latest.dotId);
+        const nhan = bd ? (bd.slice(5,7)+'/'+bd.slice(0,4)) : todayStr().slice(0,7);
+        let cand = displayId+' (đợt '+nhan+')', k = 2;
+        while(state.suaChua.some(s=>s.id===cand)) cand = displayId+' (đợt '+nhan+' - '+(k++)+')';
+        displayId = cand;
+      }
       // Tu dong chon san phuong an theo dung Ngoai dang gan nhat (xem phuongAnMacDinhTuNgoaiDang): Xoay op/
       // Rach op -> Sua op; Mon cuc bo/Troc ro -> Han phu; Nut/gia tri tu dien/khong co ngoai dang bat thuong
       // (chi trigger boi %<=70) -> Cat thay — giam sat van hieu chinh lai thu cong duoc binh thuong sau do.
@@ -3441,18 +3466,8 @@ function recomputeStatus(item){
 // trang thai "Hoan thanh" ca chua — neu dung thi gui ngay 1 tin Telegram bao hoan thanh, KHONG can doi
 // lich bao cao dinh ky tren Apps Script (khac voi bao cao tien do gui theo GIO/NGAY o CauHinh). Hang muc
 // CHUA duoc cho phep thi cong (con dang cho giam sat xac nhan) KHONG tinh vao dieu kien nay.
-async function checkDotHoanThanhAndNotify(dotId){
-  if(!dotId) return;
-  const items = state.suaChua.filter(s=>s.dotId===dotId && s.choPhepThiCong);
-  if(!items.length) return;
-  if(!items.every(s=>s.trangThai==='Hoàn thành')) return;
-  if(!state.telegram.botToken || !state.telegram.chatIdsBaoCao || !state.telegram.chatIdsBaoCao.length) return;
-  const dot = state.dots.find(d=>d.id===dotId);
-  // Bo sung dong "Doan ong cat thay" (so doan ong THUC TE, co the >1 cho cung 1 vi tri) vao tin nhan hoan
-  // thanh co san — dung lai computeDotStats de dam bao khop chinh xac voi so lieu hien tren Bang dieu khien.
-  const s = computeDotStats(dotId);
-  sendTelegramToMany(state.telegram.chatIdsBaoCao, '✅ <b>Đã hoàn thành công việc sửa chữa ống Lò'+(dot?(' — '+dot.ten+' ('+dot.toMay+')'):'')+'</b>\nVị trí cắt thay: '+s.catThayDone+'/'+s.catThay+'\nĐoạn ống cắt thay: '+s.doanOngDone+'/'+s.doanOngTotal+'\nTrưởng ca có thể triển khai công việc tiếp theo.');
-}
+// (Da BO thong bao Telegram "Da hoan thanh cong viec sua chua... Truong ca co the trien khai cong viec tiep theo"
+// theo yeu cau — thong bao nay tung bao sai dot/sai thoi diem khi hang muc ton tu dot cu duoc lam xong o dot sau.)
 // So doan ong thuc te can thay cho 1 hang muc (vi tri) Cat thay — 1 vi tri co the phai cat/thay 2-3 doan
 // ong rieng le chu khong luon la 1, nguoi dung tu nhap lai so thuc te (mac dinh san 1 khi tao hang muc).
 window.setSoDoanOng = async function(itemId, value){
@@ -3500,7 +3515,6 @@ window.setPhuongAn = async function(itemId, value){
   } else {
     recomputeStatus(item);
   }
-  if(!wasHoanThanh && item.trangThai==='Hoàn thành') checkDotHoanThanhAndNotify(item.dotId);
   await persist('sua-chua', state.suaChua, true);
   syncToSheet('sua_chua_item', {...item, _cot:['phuong_an','trang_thai','ngay_hoan_thanh','so_doan_ong']});
   weldsMoiTao.forEach(w=>{
@@ -3522,7 +3536,6 @@ window.toggleChoPhepThiCong = async function(itemId){
   // Truong hop hiem: hang muc da o trang thai "Hoan thanh" TU TRUOC (vd giam sat/cv_p4 tu tay danh dau xong
   // du chua cap phep) — vua duoc cap phep xong co the la dieu kien cuoi cung lam DU dot hoan thanh, nen van
   // kiem tra luon o day, khong chi rieng cac ham lien quan cat/han.
-  if(item.choPhepThiCong && item.trangThai==='Hoàn thành') checkDotHoanThanhAndNotify(item.dotId);
   await persist('sua-chua', state.suaChua, true);
   syncToSheet('sua_chua_item', {...item, _ghiChoPhep:true, _cot:['cho_phep_thi_cong','nguoi_cho_phep','thoi_gian_cho_phep']});
   render();
@@ -3533,7 +3546,6 @@ window.setManualStatus = async function(itemId, value){
   const wasHoanThanh = item.trangThai==='Hoàn thành';
   item.trangThai = value;
   item.ngayHoanThanh = value==='Hoàn thành' ? (item.ngayHoanThanh||todayStr()) : '';
-  if(!wasHoanThanh && item.trangThai==='Hoàn thành') checkDotHoanThanhAndNotify(item.dotId);
   await persist('sua-chua', state.suaChua, true);
   syncToSheet('sua_chua_item', {...item, _cot:['trang_thai','ngay_hoan_thanh']});
   render();
@@ -3662,7 +3674,6 @@ window.toggleWeldFlag = async function(itemId, weldId, field){
   if(field==='daHan') w.ngayHan = w.daHan ? (w.ngayHan || todayStr()) : '';
   w.nguoiThucHien = state.session ? state.session.name : (w.nguoiThucHien||'');
   recomputeStatus(item);
-  if(!wasHoanThanh && item.trangThai==='Hoàn thành') checkDotHoanThanhAndNotify(item.dotId);
   await persist('sua-chua', state.suaChua, true);
   syncToSheet('sua_chua_weld', {itemId:item.id, phanTramConLai:item.phanTramConLai, trangThai:item.trangThai, weld:w,
     _cot: field==='daHan' ? ['da_han','ngay_han','nguoi_thuc_hien'] : ['da_cat','nguoi_thuc_hien']});
@@ -3676,7 +3687,6 @@ window.setWeldPaut = async function(itemId, weldId, value){
   w.paut = value;
   w.nguoiXacNhanPAUT = state.session ? state.session.name : (w.nguoiXacNhanPAUT||'');
   recomputeStatus(item);
-  if(!wasHoanThanh && item.trangThai==='Hoàn thành') checkDotHoanThanhAndNotify(item.dotId);
   await persist('sua-chua', state.suaChua, true);
   syncToSheet('sua_chua_weld', {itemId:item.id, phanTramConLai:item.phanTramConLai, trangThai:item.trangThai, weld:w,
     _cot:['paut','nguoi_xac_nhan_paut']});
