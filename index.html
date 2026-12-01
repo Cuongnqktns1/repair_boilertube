@@ -146,6 +146,23 @@ input[type=file]{display:none;}
 .sd-ganrow select{max-width:230px;font-size:12px;}
 .sd-ganrow.chua span{color:var(--warn);}
 .sd-own{color:var(--warn);font-size:11px;}
+.sdr-nodes{margin:2px 0 6px;font-size:12.5px;} .sdr-nodes summary{cursor:pointer;color:var(--muted);font-size:12px;}
+.sdr-nodegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 12px;padding:6px 0;}
+.sdr-wall.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+.sd3d-lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.sd3d-chk{display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;}
+.sd3d-info{position:absolute;left:10px;bottom:10px;max-width:min(420px,calc(100% - 20px));background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px;z-index:6;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+.sd-mapcard.sd-full{position:fixed;inset:0;z-index:2000;border-radius:0;margin:0;display:flex;flex-direction:column;overflow:auto;}
+.sd-mapcard.sd-full .sd3d-host{flex:1;height:auto;min-height:300px;}
+body.sd-noscroll{overflow:hidden;}
+.sd-mota{font-size:12.5px;line-height:1.5;color:var(--text);background:var(--input-bg);border-left:3px solid var(--accent);padding:7px 10px;border-radius:4px;margin-top:8px;}
+.sd3d-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;}
+.sd3d-bar .mini-btn.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+.sd3d-host{position:relative;height:clamp(360px,62vh,640px);border-radius:6px;overflow:hidden;background:var(--input-bg);touch-action:none;}
+.sd3d-host canvas{display:block;cursor:grab;}
+.sd3d-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;}
+.sd3d-host canvas + .sd3d-loading{display:none;}
+.sd3d-tip{position:absolute;display:none;pointer-events:none;background:rgba(22,35,46,.92);color:#fff;font-size:12px;line-height:1.45;padding:6px 9px;border-radius:5px;max-width:260px;z-index:5;}
 @media (max-width:900px){ .sd-layout{grid-template-columns:minmax(0,1fr);} .sd-kpis{grid-template-columns:repeat(2,1fr);} .sd-two{grid-template-columns:1fr;} .sd-mk{width:22px;height:22px;font-size:10.5px;line-height:18px;} }
 .ov-charts{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-top:4px;}
 .ov-chart .lbl{margin-bottom:8px;}
@@ -4604,8 +4621,28 @@ const SD_DEFAULT_ZONES = [
   {id:'bhqnc1_4t', so:17, ten:'Bộ hâm QNC1 – Tầng 4 trên', x:83.11, y:79.72},
   {id:'bhqnc1_4d', so:18, ten:'Bộ hâm QNC1 – Tầng 4 dưới', x:83.11, y:84.85}
 ];
+const SD_DEFAULT_MOTA = {
+  mcx: 'Màn chắn xỉ — dãy ống bước rộng ở cửa ra buồng lửa, trước các dàn ống đối lưu (ống góp ra 273 OD FUR RW SCRN OUT HDR, EL 50,220). Theo dõi mài mòn do tro bay.',
+  qnvn: 'Quá nhiệt vách ngăn — vách ống chia đường khói xuống thành nhánh QNTG (phía trước) và nhánh QNC1 (phía sau); ống góp vào 273.1 OD PTN W IN HDR, EL 49,916.',
+  qntg7: 'Quá nhiệt trung gian (tái nhiệt) — dàn ống nằm ngang ở nhánh trước đường khói xuống, tầng 7. Ống góp ra 762 OD REHTR OUT HDR, EL 52,454.',
+  qntg6: 'Quá nhiệt trung gian (tái nhiệt) — dàn ống nằm ngang ở nhánh trước đường khói xuống, tầng 6. Ống góp ra 762 OD REHTR OUT HDR, EL 52,454.',
+  qntg5: 'Quá nhiệt trung gian (tái nhiệt) — dàn ống nằm ngang ở nhánh trước đường khói xuống, tầng 5. Ống góp ra 762 OD REHTR OUT HDR, EL 52,454.',
+  qnc1_7: 'Quá nhiệt cấp 1 — dàn ống nằm ngang ở nhánh sau đường khói xuống, tầng 7. Ống góp ra 457.2 OD PRIM SUPHTR OUT HDR, EL 50,430.',
+  qnc1_6: 'Quá nhiệt cấp 1 — dàn ống nằm ngang ở nhánh sau đường khói xuống, tầng 6. Ống góp ra 457.2 OD PRIM SUPHTR OUT HDR, EL 50,430.',
+  qnc1_5: 'Quá nhiệt cấp 1 — dàn ống nằm ngang ở nhánh sau đường khói xuống, tầng 5. Ống góp ra 457.2 OD PRIM SUPHTR OUT HDR, EL 50,430.',
+  qnc3: 'Quá nhiệt cấp 3 — dàn ống treo ở phần trên buồng lửa (khoảng EL 40,4 – 46,4 theo bản vẽ). Theo dõi quá nhiệt cục bộ, biến dạng.',
+  qnc2: 'Quá nhiệt cấp 2 — đoạn ống vách ngăn/chuyển tiếp phía dưới vách ngăn buồng lửa, gần ống góp vào 406.4 OD DIV W IN MANF, EL 32,688.',
+  osh45: 'Ống sinh hơi (tường nước) buồng lửa — mặt cắt đo toàn chu vi tại tầng 4.5 (khoảng EL 32,3).',
+  osh4: 'Ống sinh hơi (tường nước) buồng lửa — mặt cắt đo toàn chu vi tại tầng 4.',
+  bhqntg45: 'Bộ hâm nhánh QNTG — cụm ống phía dưới nhánh trước đường khói xuống, tầng 4.5.',
+  bhqntg4t: 'Bộ hâm nhánh QNTG — cụm ống phía dưới nhánh trước đường khói xuống, tầng 4 trên.',
+  bhqntg4d: 'Bộ hâm nhánh QNTG — cụm ống phía dưới nhánh trước đường khói xuống, tầng 4 dưới.',
+  bhqnc1_45: 'Bộ hâm nhánh QNC1 — cụm ống phía dưới nhánh sau đường khói xuống, tầng 4.5.',
+  bhqnc1_4t: 'Bộ hâm nhánh QNC1 — cụm ống phía dưới nhánh sau đường khói xuống, tầng 4 trên.',
+  bhqnc1_4d: 'Bộ hâm nhánh QNC1 — cụm ống phía dưới nhánh sau đường khói xuống, tầng 4 dưới.'
+};
 function sdState(){
-  if(!state.sd) state.sd = {toMay:'', year:'', zoneId:null, metric:'phatHien', editing:false, draft:null, cfgZoneId:null, saving:false};
+  if(!state.sd) state.sd = {toMay:'', year:'', zoneId:null, metric:'phatHien', editing:false, draft:null, cfgZoneId:null, saving:false, view:'2d', shell3d:'mo', full3d:false, layers3d:{so:true, el:true, khoi:false}};
   return state.sd;
 }
 function sdClone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -4615,7 +4652,7 @@ function sdNormCfg(cfg){
   const zs = (cfg && Array.isArray(cfg.zones) && cfg.zones.length) ? cfg.zones : SD_DEFAULT_ZONES;
   zs.forEach((z,i)=>{
     const r = z.rect; // tuong thich ban thu nghiem truoc (khung chu nhat)
-    out.zones.push({id:z.id, so: z.so!=null ? z.so : i+1, ten:z.ten||('Vùng '+(i+1)),
+    out.zones.push({id:z.id, so: z.so!=null ? z.so : i+1, ten:z.ten||('Vùng '+(i+1)), moTa: z.moTa!=null ? z.moTa : (SD_DEFAULT_MOTA[z.id]||''), m3d: z.m3d||null,
       x: z.x!=null ? z.x : (r ? r[0]+r[2]/2 : 50), y: z.y!=null ? z.y : (r ? r[1]+r[3]/2 : 50)});
     (z.map||[]).forEach(m=>{ if(m.thietBi && m.thietBi!=='*') out.gan[m.heThong+'|'+m.thietBi] = z.id; });
   });
@@ -4657,6 +4694,7 @@ function sdZoneLbl(z){ return z.so+'. '+z.ten; }
 window.sdSet = function(key, val){
   const sd = sdState(); sd[key] = val;
   if(key==='toMay'){ sd.year=''; sd.zoneId=null; }
+  if(key==='view' && val==='2d' && sd.full3d){ sd.full3d=false; document.body.classList.remove('sd-noscroll'); }
   render();
 };
 window.sdPickZone = function(id){
@@ -4669,7 +4707,7 @@ window.sdPickZone = function(id){
 /* ----- Thiet lap (chi admin): keo so tren so do + gan Hệ thống/Thiết bị vao so ----- */
 window.sdStartEdit = function(){
   if(!isAdminUser()){ noPermAlert(); return; }
-  const sd = sdState(); sd.editing = true; sd.draft = sdClone(sdNormCfg(state.soDoLoCfg));
+  const sd = sdState(); sd.editing = true; sd.view = '2d'; sd.draft = sdClone(sdNormCfg(state.soDoLoCfg));
   sd.cfgZoneId = sd.draft.zones[0] ? sd.draft.zones[0].id : null; render();
 };
 window.sdCancelEdit = function(){
@@ -4678,7 +4716,9 @@ window.sdCancelEdit = function(){
 };
 window.sdResetDefault = function(){
   const sd = sdState(); if(!confirm('Đưa danh sách số và vị trí các số về mặc định theo bản vẽ? Phần gán Hệ thống/Thiết bị vào các số mặc định vẫn được giữ.')) return;
-  sd.draft.zones = sdClone(SD_DEFAULT_ZONES); sd.cfgZoneId = sd.draft.zones[0].id; render();
+  const moTaCu = {}; sd.draft.zones.forEach(z=>moTaCu[z.id]=z.moTa);
+  sd.draft.zones = sdClone(SD_DEFAULT_ZONES).map(z=>Object.assign(z,{moTa: moTaCu[z.id]!=null ? moTaCu[z.id] : (SD_DEFAULT_MOTA[z.id]||'')}));
+  sd.cfgZoneId = sd.draft.zones[0].id; render();
 };
 function sdCfgZone(){ const sd=sdState(); return sd.draft ? sd.draft.zones.find(z=>z.id===sd.cfgZoneId)||null : null; }
 window.sdZoneField = function(id, field, val){
@@ -4686,7 +4726,17 @@ window.sdZoneField = function(id, field, val){
   if(field==='so'){ const n=parseInt(val,10); if(isNaN(n)||n<1){ alert('Số phải là số nguyên dương.'); render(); return; }
     if(sd.draft.zones.some(x=>x.id!==id && x.so===n)){ alert('Số '+n+' đã được dùng cho vùng khác.'); render(); return; }
     z.so=n; render(); return; }
-  z[field]=String(val||'').trim(); render();
+  z[field]=String(val||'').trim(); if(field!=='moTa') render();
+};
+window.sdM3d = function(id, key, val, on){
+  const sd=sdState(); const z=sd.draft.zones.find(x=>x.id===id); if(!z) return;
+  if(!z.m3d) z.m3d = sdClone(SDR_DEFAULT_M3D[z.id] || {nodes:[], el:[null,null]});
+  const m = z.m3d; m.nodes = m.nodes||[]; m.el = m.el||[null,null];
+  if(key==='node'){ m.nodes = m.nodes.filter(n=>n!==val); if(on) m.nodes.push(val); }
+  else { const n = val===''||val==null ? null : parseFloat(String(val).replace(',','.'));
+    if(key==='el0') m.el[0]=n; if(key==='el1') m.el[1]=n;
+    if(key==='y0'||key==='y1'){ m.y = m.y||[null,null]; m.y[key==='y0'?0:1]=n; if(m.y[0]==null && m.y[1]==null) delete m.y; } }
+  if(m.el[0]!=null && m.el[1]!=null && m.el[0]>m.el[1]) m.el.reverse();
 };
 window.sdAddZone = function(){
   const sd=sdState(); const so = Math.max(0,...sd.draft.zones.map(z=>z.so))+1;
@@ -4770,6 +4820,17 @@ function sdConfigPanel(){
     <div class="section-label" style="margin-top:0;">Danh sách số vùng</div>
     <div class="table-wrap" style="max-height:260px;overflow:auto;"><table class="dm"><thead><tr><th>Số</th><th>Tên vùng</th><th>Thiết bị đã gán</th><th></th></tr></thead><tbody>${zoneRows||'<tr><td colspan="4" style="text-align:center;color:var(--dim);">Chưa có số nào</td></tr>'}</tbody></table></div>
     <div style="margin-top:8px;"><button class="btn-ghost" onclick="sdAddZone()">+ Thêm số</button></div>
+    ${(()=>{ const z=d.zones.find(x=>x.id===sd.cfgZoneId); return z ? `<div class="field" style="margin:12px 0 0;"><label>Mô tả kỹ thuật — số ${z.so}. ${esc(z.ten)}</label>
+      <textarea rows="3" style="width:100%;" onchange="sdZoneField(${esc(JSON.stringify(z.id))},'moTa',this.value)">${esc(z.moTa||'')}</textarea>
+      <div class="sd-sub">Hiện trong bảng tóm tắt khi bấm vào vùng. Bấm vào một dòng ở bảng trên hoặc một số trên sơ đồ để chọn vùng cần sửa.</div></div>
+      ${(()=>{ const m = z.m3d || SDR_DEFAULT_M3D[z.id] || {nodes:[], el:['',''], y:null}; const zid = esc(JSON.stringify(z.id));
+        return `<div class="field" style="margin:12px 0 0;"><label>Gắn vào mô hình 3D thật — số ${z.so}</label>
+        <div class="sd-sub" style="margin-bottom:6px;">Chọn cụm thiết bị và dải cao độ (EL, m). Dải chiều sâu (tọa độ y của mô hình, m) chỉ cần khi cụm thiết bị chia 2 nhánh trước/sau — ví dụ bộ hâm: nhánh QNTG ≈ 747,1–754, nhánh QNC1 ≈ 740–747,1.</div>
+        <div class="sdr-nodegrid" style="max-height:170px;overflow:auto;border:1px solid var(--border-soft);border-radius:6px;padding:6px 8px;">${Object.keys(SDR_NODE_TEN).map(nm=>`<label class="sd3d-chk"><input type="checkbox" ${(m.nodes||[]).includes(nm)?'checked':''} onchange="sdM3d(${zid},'node',${esc(JSON.stringify(nm))},this.checked)"> ${esc(SDR_NODE_TEN[nm])}</label>`).join('')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;font-size:12.5px;">
+          EL từ <input type="number" step="0.1" style="width:80px;" value="${m.el?m.el[0]:''}" onchange="sdM3d(${zid},'el0',this.value)"> đến <input type="number" step="0.1" style="width:80px;" value="${m.el?m.el[1]:''}" onchange="sdM3d(${zid},'el1',this.value)">
+          &nbsp; Chiều sâu từ <input type="number" step="0.1" style="width:90px;" value="${m.y?m.y[0]:''}" placeholder="(bỏ trống)" onchange="sdM3d(${zid},'y0',this.value)"> đến <input type="number" step="0.1" style="width:90px;" value="${m.y?m.y[1]:''}" placeholder="(bỏ trống)" onchange="sdM3d(${zid},'y1',this.value)">
+        </div></div>`; })()}` : ''; })()}
     <div class="section-label">Gán Hệ thống / Thiết bị → số vùng ${chuaGan?`<span class="sd-own" style="text-transform:none;letter-spacing:0;">· còn ${chuaGan} thiết bị chưa gán</span>`:''}</div>
     <div class="sd-maplist">${block(grp.dm,'') || '<div class="empty">Danh mục kỹ thuật chưa có dữ liệu.</div>'}${grp.khac.length?`<div class="sd-sub" style="margin:10px 0 4px;">Có trong dữ liệu Kiểm tra/Sửa chữa nhưng <b>không có trong Danh mục kỹ thuật</b>:</div>`+block(grp.khac,'(ngoài danh mục)'):''}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
@@ -4805,6 +4866,7 @@ function sdZonePanel(zone, ctx){
   return `<div class="stat-card" id="sd-panel">
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;"><div><div class="lbl">Vùng đã chọn</div><div style="font-size:17px;font-weight:700;margin-top:4px;"><span class="sd-so">${zone.so}</span> ${esc(zone.ten)}</div></div>
       <button class="btn-ghost" onclick="sdPickZone(${esc(JSON.stringify(zone.id))})" style="padding:4px 10px;">✕</button></div>
+    ${zone.moTa?`<div class="sd-mota">${esc(zone.moTa)}</div>`:''}
     <div style="margin:8px 0 12px;display:flex;gap:6px;flex-wrap:wrap;">${mapTxt}</div>
     <div class="sd-kpis">
       <div><span>Ống đã kiểm tra</span><b>${s.ongKT}</b></div>
@@ -4822,6 +4884,526 @@ function sdZonePanel(zone, ctx){
     </div></div>`;
 }
 
+/* ----- SƠ ĐỒ LÒ 3D (giai đoạn 1: mô hình khối theo cao độ bản vẽ) ----- */
+// Toa do (m): X = chieu sau tinh tu tuong truoc buong lua (buong lua ben trai, duong khoi xuong ben phai nhu ban ve),
+// Y = cao do (EL), Z = be rong lo 0..24 m; camera dat phia Z duong nen nhin giong huong ban ve.
+// Kich thuoc doc theo cao do lay tu ban ve "So do kiem tra ong lo" (ty le ~35 px/m); be rong 24 m theo xac nhan.
+// Day la MO PHONG SO DO (dung bo tri, dung ty le cao do), khong phai mo hinh thiet ke chinh xac.
+const SD3D_W = 24;
+// Mat cat dung toan lo: buong lua (co phieu tro + mui lo) -> duong khoi ngang -> duong khoi xuong (+ phieu duoi)
+const SD3D_PROFILE = [[0,49.8],[27.2,49.8],[27.2,25],[24.5,21.5],[22.6,21.5],[19.9,25],[19.9,33],[16.4,36.5],[16.4,44.5],
+  [7.5,40.45],[9.43,36.75],[9.43,18.2],[5.4,9.5],[4.0,9.5],[0,18.2]];
+const SD3D_PARTS = {
+  mcx:      {kind:'platen', x:[15.2,16.3], y:[44.6,48.6], n:16},
+  qnvn:     {kind:'wall',   x:[21.0,21.3], y:[36.9,46.6]},
+  qntg7:    {kind:'bank',   x:[16.6,20.9], y:[43.2,44.4], n:30},
+  qntg6:    {kind:'bank',   x:[16.6,20.9], y:[40.1,43.0], n:30},
+  qntg5:    {kind:'bank',   x:[16.6,20.9], y:[36.9,39.9], n:30},
+  qnc1_7:   {kind:'bank',   x:[21.4,27.0], y:[43.2,45.3], n:30},
+  qnc1_6:   {kind:'bank',   x:[21.4,27.0], y:[40.1,43.0], n:30},
+  qnc1_5:   {kind:'bank',   x:[21.4,27.0], y:[36.9,39.9], n:30},
+  qnc3:     {kind:'platen', x:[5.1,6.7],   y:[40.8,49.2], n:10},
+  qnc2:     {kind:'platen', x:[1.8,5.0],   y:[33.5,37.0], n:10},
+  osh45:    {kind:'band',   y:[32.1,32.9]},
+  osh4:     {kind:'band',   y:[28.7,29.5]},
+  bhqntg45: {kind:'bank',   x:[20.0,23.5], y:[31.1,32.1], n:30},
+  bhqntg4t: {kind:'bank',   x:[20.0,23.5], y:[28.7,29.8], n:30},
+  bhqntg4d: {kind:'bank',   x:[20.0,23.5], y:[26.9,28.0], n:30},
+  bhqnc1_45:{kind:'bank',   x:[23.6,27.1], y:[31.1,32.1], n:30},
+  bhqnc1_4t:{kind:'bank',   x:[23.6,27.1], y:[28.7,29.8], n:30},
+  bhqnc1_4d:{kind:'bank',   x:[23.6,27.1], y:[26.9,28.0], n:30}
+};
+// Cac moc cao do ghi tren ban ve (khong gan ten tang de tranh suy dien)
+const SD3D_EL = [53.230, 50.220, 46.400, 41.210, 36.750, 32.300, 27.155, 18.475, 14.031];
+const SD3D_VIEWS = {
+  tong:  {pos:[-18,60,82], tgt:[13.5,29,12]},
+  buong: {pos:[-14,40,42], tgt:[4.7,32,12]},
+  khoi:  {pos:[52,54,64],  tgt:[22,35,12]},
+  ben:   {pos:[13.5,33,74], tgt:[13.5,31,12]},
+  dinh:  {pos:[13.6,96,12.4], tgt:[13.5,30,12]}
+};
+let _threeLoad = null;
+function ensureThree(){
+  if(window.THREE && window.THREE.OrbitControls) return Promise.resolve();
+  if(_threeLoad) return _threeLoad;
+  const add = src=> new Promise((ok,ng)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>ng(new Error('load '+src)); document.head.appendChild(s); });
+  _threeLoad = (window.THREE ? Promise.resolve() : add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'))
+    .then(()=> window.THREE.OrbitControls ? null : add('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'))
+    .catch(e=>{ _threeLoad=null; throw e; });
+  return _threeLoad;
+}
+const sd3d = {ready:false, renderer:null, scene:null, camera:null, controls:null, parts:{}, shell:{}, layers:{}, looping:false, info:null, anim:null, gas:null};
+function sd3dHeatColor(t){ const a=[244,180,182], b=[179,23,29]; return new THREE.Color(...a.map((v,i)=>(v+(b[i]-v)*t)/255)); }
+function sd3dTextSprite(text, color, bg){
+  const T=THREE, cv=document.createElement('canvas'); cv.width=256; cv.height=64; const c=cv.getContext('2d');
+  c.fillStyle=bg; c.fillRect(0,0,256,64); c.fillStyle=color; c.font='bold 30px ui-monospace,monospace'; c.textBaseline='middle'; c.fillText(text,12,33);
+  const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv), depthTest:false, transparent:true})); sp.scale.set(5,1.25,1); sp.renderOrder=9; return sp;
+}
+function sd3dBuild(){
+  const T = THREE;
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(40, 1.4, 0.5, 700);
+  const renderer = new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+  const controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.maxDistance = 170; controls.minDistance = 6;
+  controls.addEventListener('start', ()=>{ sd3d.anim=null; });
+  scene.add(new T.HemisphereLight(0xffffff, 0x445566, 0.85));
+  const dl = new T.DirectionalLight(0xffffff, 0.75); dl.position.set(-30,80,70); scene.add(dl);
+  // --- Vo lo: mat cat dung (SD3D_PROFILE) keo theo be rong 24 m. Hai mat ben (z=0 va z=24) ve rieng co van ong tuong nuoc
+  //     de che do "Mat cat mo" bo duoc mat phia nguoi xem (z=24) ma van giu mat sau.
+  const sh = new T.Shape(); sh.moveTo(...SD3D_PROFILE[0]); SD3D_PROFILE.slice(1).forEach(p=>sh.lineTo(p[0],p[1])); sh.closePath();
+  const cv = document.createElement('canvas'); cv.width=cv.height=64; const cx=cv.getContext('2d');
+  for(let x=0;x<64;x+=8){ const g=cx.createLinearGradient(x,0,x+8,0); g.addColorStop(0,'#5b6b7c'); g.addColorStop(0.5,'#c3cfdb'); g.addColorStop(1,'#5b6b7c'); cx.fillStyle=g; cx.fillRect(x,0,8,64); }
+  const wallTex = new T.CanvasTexture(cv); wallTex.wrapS = wallTex.wrapT = T.RepeatWrapping; wallTex.repeat.set(0.5, 0.5); // ~4 ong/m (minh hoa)
+  const matBack  = new T.MeshStandardMaterial({map:wallTex, color:0xb9c6d3, side:T.DoubleSide, roughness:0.6, metalness:0.3, transparent:true, opacity:1});
+  const matFront = new T.MeshStandardMaterial({map:wallTex, color:0xb9c6d3, side:T.DoubleSide, roughness:0.6, metalness:0.3, transparent:true, opacity:0.16, depthWrite:false});
+  const matSide  = new T.MeshStandardMaterial({color:0x9fb3c8, side:T.DoubleSide, roughness:0.8, transparent:true, opacity:0.22, depthWrite:false});
+  const capGeo = new T.ShapeGeometry(sh);
+  const back = new T.Mesh(capGeo, matBack); back.position.z = 0; scene.add(back);
+  const front = new T.Mesh(capGeo, matFront); front.position.z = SD3D_W; scene.add(front);
+  const sideGeo = new T.ExtrudeGeometry(sh, {depth:SD3D_W, bevelEnabled:false});
+  const sides = new T.Mesh(sideGeo, [new T.MeshBasicMaterial({visible:false}), matSide]); scene.add(sides);
+  const edges = new T.LineSegments(new T.EdgesGeometry(sideGeo), new T.LineBasicMaterial({color:0x5b7189, transparent:true, opacity:0.8})); scene.add(edges);
+  // --- Cac cum ong theo vung
+  const parts = {};
+  Object.keys(SD3D_PARTS).forEach(id=>{
+    const p = SD3D_PARTS[id]; const mat = new T.MeshStandardMaterial({color:0x8aa0b4, roughness:0.55, metalness:0.35, emissive:0x000000});
+    const grp = new T.Group(); let center;
+    if(p.kind==='bank' || p.kind==='platen'){
+      const dx=p.x[1]-p.x[0], dy=p.y[1]-p.y[0], th = p.kind==='platen'?0.22:0.12;
+      const im = new T.InstancedMesh(new T.BoxGeometry(dx, dy*(p.kind==='bank'?0.92:1), th), mat, p.n); const m4 = new T.Matrix4();
+      const margin = 0.6, step = (SD3D_W-2*margin)/(p.n-1);
+      for(let i=0;i<p.n;i++){ m4.makeTranslation(p.x[0]+dx/2, p.y[0]+dy/2, margin+i*step); im.setMatrixAt(i,m4); }
+      im.userData.zoneId = id; grp.add(im); center = [p.x[0]+dx/2, p.y[0]+dy/2];
+    } else if(p.kind==='wall'){
+      const dx=p.x[1]-p.x[0], dy=p.y[1]-p.y[0];
+      const m = new T.Mesh(new T.BoxGeometry(dx, dy, SD3D_W-0.4), mat); m.position.set(p.x[0]+dx/2, p.y[0]+dy/2, SD3D_W/2);
+      m.userData.zoneId=id; grp.add(m); center=[p.x[0]+dx/2, p.y[0]+dy/2];
+    } else { // dai do quanh 4 tuong buong lua
+      const dy=p.y[1]-p.y[0], yc=p.y[0]+dy/2, t=0.3, X=9.43;
+      [[t,dy,SD3D_W, t/2,yc,SD3D_W/2],[t,dy,SD3D_W, X-t/2,yc,SD3D_W/2],[X,dy,t, X/2,yc,t/2],[X,dy,t, X/2,yc,SD3D_W-t/2]].forEach(a=>{
+        const m=new T.Mesh(new T.BoxGeometry(a[0],a[1],a[2]), mat); m.position.set(a[3],a[4],a[5]); m.userData.zoneId=id; grp.add(m); });
+      center=[X/2, yc];
+    }
+    scene.add(grp);
+    const lc = document.createElement('canvas'); lc.width=lc.height=128; const tex = new T.CanvasTexture(lc);
+    const sp = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, transparent:true}));
+    sp.scale.set(2.2,2.2,1); sp.position.set(center[0], center[1], SD3D_W+1.2); sp.renderOrder = 10; sp.userData.zoneId = id; scene.add(sp);
+    parts[id] = {grp, mat, sp, cv:lc, tex, center};
+  });
+  // --- Lop: thuoc cao do (EL) dung ben phai duong khoi xuong
+  const ruler = new T.Group(); const rx = 30.2, rz = SD3D_W;
+  const pole = new T.Mesh(new T.BoxGeometry(0.12, 53.3-9.5, 0.12), new T.MeshBasicMaterial({color:0x1f9d67})); pole.position.set(rx, (53.3+9.5)/2, rz); ruler.add(pole);
+  SD3D_EL.forEach(el=>{ const tk=new T.Mesh(new T.BoxGeometry(0.9,0.08,0.08), new T.MeshBasicMaterial({color:0x1f9d67})); tk.position.set(rx-0.4, el, rz); ruler.add(tk);
+    const lb = sd3dTextSprite('EL '+el.toFixed(3).replace('.',','), '#bff3dc', 'rgba(16,40,32,0.85)'); lb.position.set(rx+3.1, el, rz); ruler.add(lb); });
+  scene.add(ruler);
+  // --- Lop: dong khoi (buong lua di len -> vuot mui lo qua duong khoi ngang -> di xuong 2 nhanh duong khoi xuong)
+  const N=160, pos=new Float32Array(N*3), col=new Float32Array(N*3), seed=[];
+  for(let i=0;i<N;i++) seed.push({t:Math.random(), z:0.8+Math.random()*(SD3D_W-1.6), j:(Math.random()-0.5), br:Math.random()<0.5?0:1, sp:0.0016+Math.random()*0.0012});
+  const gGeo=new T.BufferGeometry(); gGeo.setAttribute('position', new T.BufferAttribute(pos,3)); gGeo.setAttribute('color', new T.BufferAttribute(col,3));
+  const gas = new T.Points(gGeo, new T.PointsMaterial({size:0.55, vertexColors:true, transparent:true, opacity:0.85, depthWrite:false}));
+  gas.visible = false; scene.add(gas);
+  sd3d.gas = {pts:gas, seed, pos, col};
+  // --- Mat dat
+  const grid = new T.GridHelper(90, 18, 0x8899aa, 0x8899aa); grid.position.set(13.5, 9.5, 12); grid.material.transparent=true; grid.material.opacity=0.18; scene.add(grid);
+  Object.assign(sd3d, {ready:true, renderer, scene, camera, controls, parts, shell:{back, front, sides, edges, matBack, matFront, matSide}, layers:{ruler, gas}});
+  sd3dView('tong', true);
+  // --- Bam chon / tooltip
+  const ray = new T.Raycaster(), ndc = new T.Vector2(); let down=null;
+  const hit = ev=>{ const r=renderer.domElement.getBoundingClientRect(); ndc.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(ndc, camera);
+    const objs = []; Object.values(sd3d.parts).forEach(p=>{ if(p.grp.visible){ if(p.sp.visible) objs.push(p.sp); p.grp.children.forEach(c=>objs.push(c)); } });
+    const h = ray.intersectObjects(objs, false)[0]; return h ? h.object.userData.zoneId : null; };
+  renderer.domElement.addEventListener('pointerdown', ev=>{ down=[ev.clientX,ev.clientY]; });
+  renderer.domElement.addEventListener('pointerup', ev=>{ if(!down) return; const mv=Math.hypot(ev.clientX-down[0],ev.clientY-down[1]); down=null;
+    if(mv<5){ const id=hit(ev); if(id) sdPickZone(id); } });
+  renderer.domElement.addEventListener('pointermove', ev=>{
+    const tip = document.getElementById('sd3d-tip'); if(!tip || ev.buttons || ev.pointerType==='touch') { if(tip) tip.style.display='none'; return; }
+    const id = hit(ev); const inf = sd3d.info;
+    if(!id || !inf || !inf.zones[id]){ tip.style.display='none'; renderer.domElement.style.cursor='grab'; return; }
+    const z = inf.zones[id]; renderer.domElement.style.cursor='pointer';
+    const r=renderer.domElement.getBoundingClientRect();
+    tip.innerHTML = `<b>${esc(z.so)}. ${esc(z.ten)}</b><br>${z.phatHien} hạng mục phát hiện · cắt thay xong ${z.catXong}/${z.catThay}`;
+    tip.style.display='block'; tip.style.left=Math.min(ev.clientX-r.left+12, r.width-200)+'px'; tip.style.top=(ev.clientY-r.top+12)+'px';
+  });
+  renderer.domElement.addEventListener('pointerleave', ()=>{ const tip=document.getElementById('sd3d-tip'); if(tip) tip.style.display='none'; });
+  window.addEventListener('resize', ()=>setTimeout(sd3dResize,50));
+  document.addEventListener('keydown', ev=>{ if(ev.key==='Escape' && sdState().full3d){ sd3dFull(false); } });
+}
+function sd3dResize(){
+  if(!sd3d.ready) return; const host=document.getElementById('sd3d-host'); if(!host) return;
+  const w=host.clientWidth, h=host.clientHeight; if(!w||!h) return;
+  sd3d.renderer.setSize(w,h,false); sd3d.renderer.domElement.style.width='100%'; sd3d.renderer.domElement.style.height='100%';
+  sd3d.camera.aspect=w/h; sd3d.camera.updateProjectionMatrix();
+}
+// Chuyen goc nhin muot (khoang 0.7 s) thay vi nhay
+window.sd3dView = function(key, instant){
+  if(!sd3d.ready) return; const v=SD3D_VIEWS[key]||SD3D_VIEWS.tong;
+  if(instant){ sd3d.camera.position.set(...v.pos); sd3d.controls.target.set(...v.tgt); sd3d.controls.update(); return; }
+  sd3d.anim = {t0:performance.now(), p0:sd3d.camera.position.clone(), q0:sd3d.controls.target.clone(), p1:new THREE.Vector3(...v.pos), q1:new THREE.Vector3(...v.tgt)};
+};
+function sd3dFocusZone(id){
+  const p = sd3d.parts[id]; if(!p) return; const c = p.center;
+  sd3d.anim = {t0:performance.now(), p0:sd3d.camera.position.clone(), q0:sd3d.controls.target.clone(),
+    p1:new THREE.Vector3(c[0]-10, c[1]+10, SD3D_W+38), q1:new THREE.Vector3(c[0], c[1], SD3D_W/2)};
+}
+window.sd3dShell = function(mode){ const sd=sdState(); sd.shell3d=mode; sd3dApplyShell();
+  document.querySelectorAll('.sd3d-shell').forEach(b=>b.classList.toggle('on', b.dataset.m===mode)); };
+function sd3dApplyShell(){
+  if(!sd3d.ready) return; const mode = sdState().shell3d||'mo'; const s = sd3d.shell;
+  // mo: bo mat phia nguoi xem, mat sau dac co van ong | trong: xuyen thau | dac: hoan chinh
+  s.front.visible = mode!=='mo';
+  s.matFront.opacity = mode==='dac'?1:0.16; s.matFront.depthWrite = mode==='dac';
+  s.matBack.opacity = mode==='trong'?0.22:1; s.matBack.depthWrite = mode!=='trong';
+  s.matSide.opacity = mode==='dac'?0.9:(mode==='mo'?0.3:0.16);
+}
+window.sd3dLayer = function(name, on){
+  const sd=sdState(); sd.layers3d = Object.assign({so:true, el:true, khoi:false}, sd.layers3d||{}); sd.layers3d[name]=on;
+  sd3dApplyLayers();
+};
+function sd3dApplyLayers(){
+  if(!sd3d.ready) return; const L = Object.assign({so:true, el:true, khoi:false}, sdState().layers3d||{});
+  sd3d.layers.ruler.visible = L.el; sd3d.layers.gas.visible = L.khoi;
+  Object.keys(sd3d.parts).forEach(id=>{ const p=sd3d.parts[id]; p.sp.visible = L.so && p.grp.visible; });
+}
+window.sd3dFull = function(on){
+  const sd=sdState(); sd.full3d = on===undefined ? !sd.full3d : on;
+  document.body.classList.toggle('sd-noscroll', !!sd.full3d);
+  render(); // ve lai de hien/an khung thong tin vung trong che do toan man hinh (canvas 3D duoc gan lai, giu nguyen goc nhin)
+};
+function sd3dApply(){
+  const inf = sd3d.info; if(!sd3d.ready || !inf) return;
+  const dark = document.documentElement.getAttribute('data-theme')!=='light';
+  Object.keys(sd3d.parts).forEach(id=>{
+    const p = sd3d.parts[id], z = inf.zones[id];
+    p.grp.visible = !!z; if(!z){ p.sp.visible=false; return; }
+    const t = inf.vmax ? z.v/inf.vmax : 0;
+    p.mat.color.copy(z.v>0 ? sd3dHeatColor(t) : new THREE.Color(dark?0x7f93a8:0x8ea2b6));
+    p.mat.emissive.set(id===inf.sel ? 0x1d4ed8 : 0x000000); p.mat.emissiveIntensity = id===inf.sel?0.55:0;
+    const c = p.cv.getContext('2d'); c.clearRect(0,0,128,128);
+    c.beginPath(); c.arc(64,64,54,0,Math.PI*2); c.fillStyle = z.v>0 ? ('#'+sd3dHeatColor(t).getHexString()) : '#ffffff'; c.fill();
+    c.lineWidth = id===inf.sel?12:7; c.strokeStyle = id===inf.sel?'#1d4ed8':(z.v>0?'#7f1015':'#174f9a'); c.stroke();
+    c.fillStyle = (z.v>0 && t>0.45) ? '#ffffff' : '#16232e'; c.font='bold 58px system-ui,sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+    c.fillText(String(z.so), 64, 68); p.tex.needsUpdate = true;
+  });
+  sd3dApplyShell(); sd3dApplyLayers();
+}
+function sd3dGasStep(){
+  const g = sd3d.gas; if(!g || !g.pts.visible) return;
+  g.seed.forEach((s,i)=>{
+    s.t += s.sp; if(s.t>1) s.t -= 1; const t=s.t; let x,y,h;
+    if(t<0.45){ const u=t/0.45; x=4.7+s.j*5; y=14+u*31; h=0.03+u*0.05; }
+    else if(t<0.62){ const u=(t-0.45)/0.17; x=4.7+s.j*2+u*(14.5-4.7); y=45+Math.sin(u*Math.PI)*2.5+u*0.5; h=0.09+u*0.04; }
+    else { const u=(t-0.62)/0.38; x=(s.br? 24.2 : 18.7)+s.j*2.2; y=46-u*21; h=0.13+u*0.4; }
+    g.pos[i*3]=x; g.pos[i*3+1]=y; g.pos[i*3+2]=s.z;
+    const c=new THREE.Color().setHSL(h, 0.95, 0.55); g.col[i*3]=c.r; g.col[i*3+1]=c.g; g.col[i*3+2]=c.b;
+  });
+  g.pts.geometry.attributes.position.needsUpdate=true; g.pts.geometry.attributes.color.needsUpdate=true;
+}
+function sd3dLoop(){
+  if(!sd3d.ready) { sd3d.looping=false; return; }
+  if(!document.body.contains(sd3d.renderer.domElement)){ sd3d.looping=false; return; }
+  if(sd3d.anim){ const a=sd3d.anim, k=Math.min(1,(performance.now()-a.t0)/700), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    sd3d.camera.position.lerpVectors(a.p0,a.p1,e); sd3d.controls.target.lerpVectors(a.q0,a.q1,e); if(k>=1) sd3d.anim=null; }
+  sd3dGasStep();
+  sd3d.controls.update(); sd3d.renderer.render(sd3d.scene, sd3d.camera);
+  requestAnimationFrame(sd3dLoop);
+}
+async function sd3dMount(){
+  const host = document.getElementById('sd3d-host'); if(!host) return;
+  try{ await ensureThree(); }
+  catch(e){ host.innerHTML = '<div class="sd-sub" style="padding:30px;text-align:center;">Không tải được thư viện 3D (cần kết nối mạng). Vui lòng thử lại hoặc dùng chế độ 2D.</div>'; return; }
+  const h2 = document.getElementById('sd3d-host'); if(!h2) return;
+  const first = !sd3d.ready; if(first) sd3dBuild();
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--input-bg').trim() || '#0d1b26';
+  sd3d.renderer.setClearColor(new THREE.Color(bg), 1);
+  h2.querySelectorAll('canvas').forEach(c=>c.remove());
+  h2.insertBefore(sd3d.renderer.domElement, h2.firstChild);
+  sd3dResize(); sd3dApply();
+  // Bam chon vung tu danh sach ben phai -> tu dua camera toi vung do
+  if(sd3d.info && sd3d.info.sel && sd3d.info.sel!==sd3d.lastSel && !first) sd3dFocusZone(sd3d.info.sel);
+  sd3d.lastSel = sd3d.info ? sd3d.info.sel : null;
+  if(!sd3d.looping){ sd3d.looping=true; requestAnimationFrame(sd3dLoop); }
+}
+
+/* ----- SƠ ĐỒ LÒ — MÔ HÌNH 3D THẬT (từ bộ mô hình thiết kế DGN, kích thước thật) ----- */
+// File GLB (nen meshopt) dat canh index.html: lo3d-ap-luc.glb, lo3d-vo-lo.glb, lo3d-khoi-gio.glb, lo3d-dot-than.glb,
+// lo3d-ong-cn.glb, lo3d-thep.glb. He toa do (m): x = chieu sau (y DGN - 740; buong lua o phia x lon), y = cao do EL
+// tuyet doi, z = be rong (x DGN - 547). Vung so duoc gan bang: cum thiet bi (node) + dai cao do EL + dai chieu sau.
+const SDR_LAYERS = [
+  {id:'ap-luc',   ten:'Phần chịu áp lực',          mb:9.3, mac:true},
+  {id:'vo-lo',    ten:'Vỏ lò, khung chống, thổi bụi', mb:1.5},
+  {id:'khoi-gio', ten:'Đường khói gió, quạt, sấy KK', mb:1.8},
+  {id:'dot-than', ten:'Vòi đốt, máy nghiền, kho than', mb:4.2},
+  {id:'ong-cn',   ten:'Đường ống công nghệ, bồn bể', mb:3.1},
+  {id:'thep',     ten:'Kết cấu thép (không gồm sàn)', mb:7.3}
+];
+const SDR_NODE_TEN = {
+  '2536-FURNACE_WALLS_&_HEADERS':'Tường nước buồng lửa & ống góp', '2536-FURNACE_FEEDERS':'Ống cấp tường nước', '2536-FURNACE_RISERS':'Ống lên tường nước',
+  '2536-DOWNCOMERS':'Ống xuống', '2508-BOILER_STEAM_DRUM':'Bao hơi', '2573-DIVISION_WALLS':'Vách ngăn buồng lửa (Division wall)',
+  '2573_DIVISION_WALL_RISERS':'Ống lên vách ngăn', '2573-TRANSFER_LINE_SPRAY_&_MANIFOLD':'Ống chuyển tiếp & giảm ôn', '2575-PRIMARY_SHTR_COILS':'Quá nhiệt cấp 1 (Primary SH)',
+  '2575-FINISHING_SHTR_COILS':'Quá nhiệt cuối (Finishing SH)', '2575-STEAM_TRANSFER_LINES':'Ống chuyển hơi', '2575-HRA_WALL_PANELS_&_HEADERS':'Tường đường khói xuống (HRA) & ống góp',
+  '2574-REHEAT_COILS':'Quá nhiệt trung gian (Reheater)', '2574-REHEAT_HEADERS_&_SUPPORTS':'Ống góp & giá đỡ QNTG', '2528-ECONOMIZER_HEADER_&_COIL':'Bộ hâm nước (ống xoắn & ống góp)',
+  '2528-ECONOMIZER_FEED_&_RECIRCULATING':'Ống cấp & tái tuần hoàn bộ hâm'
+};
+const SDR_WALL_NODES = ['2536-FURNACE_WALLS_&_HEADERS','2575-HRA_WALL_PANELS_&_HEADERS'];
+// Gan mac dinh vung so -> mo hinh that (doi chieu ban ve Nghi Son: thang ~35 px/m, tuong truoc buong lua o y DGN 774,8).
+// Dai cao do cac tang QNC1/QNTG lay tu cum ong nam ngang trong mo hinh. Admin chinh lai duoc trong "Thiet lap so do".
+const SDR_DEFAULT_M3D = {
+  mcx:      {nodes:['2575-FINISHING_SHTR_COILS'], el:[39, 53]},
+  qnvn:     {nodes:['2575-HRA_WALL_PANELS_&_HEADERS'], el:[34, 50], y:[752.5, 753.0]},
+  qntg7:    {nodes:['2574-REHEAT_COILS'], el:[41.0, 44.0]},
+  qntg6:    {nodes:['2574-REHEAT_COILS'], el:[38.1, 41.0]},
+  qntg5:    {nodes:['2574-REHEAT_COILS'], el:[36.0, 38.1]},
+  qnc1_7:   {nodes:['2575-PRIMARY_SHTR_COILS'], el:[41.6, 44.8]},
+  qnc1_6:   {nodes:['2575-PRIMARY_SHTR_COILS'], el:[38.8, 41.6]},
+  qnc1_5:   {nodes:['2575-PRIMARY_SHTR_COILS'], el:[36.5, 38.8]},
+  qnc3:     {nodes:['2573-DIVISION_WALLS'], el:[40.4, 50.2]},
+  qnc2:     {nodes:['2573-DIVISION_WALLS','2573-TRANSFER_LINE_SPRAY_&_MANIFOLD'], el:[32.0, 40.4]},
+  osh45:    {nodes:['2536-FURNACE_WALLS_&_HEADERS'], el:[32.1, 32.9]},
+  osh4:     {nodes:['2536-FURNACE_WALLS_&_HEADERS'], el:[28.7, 29.5]},
+  bhqntg45: {nodes:['2528-ECONOMIZER_HEADER_&_COIL'], el:[30.6, 33.6], y:[747.1, 754]},
+  bhqntg4t: {nodes:['2528-ECONOMIZER_HEADER_&_COIL'], el:[28.3, 30.6], y:[747.1, 754]},
+  bhqntg4d: {nodes:['2528-ECONOMIZER_HEADER_&_COIL'], el:[25.5, 28.3], y:[747.1, 754]},
+  bhqnc1_45:{nodes:['2528-ECONOMIZER_HEADER_&_COIL'], el:[30.6, 33.6], y:[740, 747.1]},
+  bhqnc1_4t:{nodes:['2528-ECONOMIZER_HEADER_&_COIL'], el:[28.3, 30.6], y:[740, 747.1]},
+  bhqnc1_4d:{nodes:['2528-ECONOMIZER_HEADER_&_COIL'], el:[25.5, 28.3], y:[740, 747.1]}
+};
+const SDR_Y0 = 740, SDR_X0 = 547;
+const SDR_VIEWS = {
+  tong:  {pos:[62,66,-48],  tgt:[17,34,15]},
+  buong: {pos:[64,40,-22],  tgt:[27,32,15]},
+  khoi:  {pos:[-28,52,-30], tgt:[8,38,15]},
+  ben:   {pos:[17,34,-80],  tgt:[17,34,15]},
+  dinh:  {pos:[17.2,125,15.4], tgt:[17,34,15]}
+};
+const sdr = {ready:false, renderer:null, scene:null, camera:null, controls:null, loaded:{}, loading:{}, nodes:{}, labels:{}, looping:false, info:null, anim:null, clip:null, failed:{}};
+let _gltfLoad = null;
+function ensureGLTF(){
+  if(window.THREE && THREE.GLTFLoader && window.MeshoptDecoder) return Promise.resolve();
+  if(_gltfLoad) return _gltfLoad;
+  const add = src=> new Promise((ok,ng)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>ng(new Error('load '+src)); document.head.appendChild(s); });
+  _gltfLoad = ensureThree()
+    .then(()=> THREE.GLTFLoader ? null : add('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js'))
+    .then(()=> window.MeshoptDecoder ? null : add('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js'))
+    .catch(e=>{ _gltfLoad=null; throw e; });
+  return _gltfLoad;
+}
+function sdrM3d(z){
+  const m = (z && z.m3d) || SDR_DEFAULT_M3D[z && z.id] || null;
+  if(!m || !m.el || m.el[0]==null || m.el[1]==null) return null;
+  if(m.y && (m.y[0]==null || m.y[1]==null)) return Object.assign({}, m, {y:null});
+  return m; }
+// Hop vung (toa do three) tu khai bao: dai EL + dai chieu sau (y DGN) neu co; be rong lay toan bo
+function sdrBox(m){
+  const y = m.y || [SDR_Y0-50, SDR_Y0+100];
+  return {min:new THREE.Vector3(y[0]-SDR_Y0, m.el[0], -100), max:new THREE.Vector3(y[1]-SDR_Y0, m.el[1], 100)};
+}
+// Vat lieu co the to mau theo vung (tinh theo toa do the gioi tung diem anh)
+function sdrZoneMaterial(baseColor){
+  const MAX = 8;
+  const u = {uBN:{value:0}, uBMin:{value:Array.from({length:MAX},()=>new THREE.Vector3())}, uBMax:{value:Array.from({length:MAX},()=>new THREE.Vector3())},
+    uBCol:{value:Array.from({length:MAX},()=>new THREE.Color())}, uBA:{value:new Array(MAX).fill(0)}};
+  const mat = new THREE.MeshStandardMaterial({color:baseColor, roughness:0.55, metalness:0.3, side:THREE.DoubleSide});
+  mat.userData.u = u;
+  mat.onBeforeCompile = sh=>{
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vWPos; uniform int uBN; uniform vec3 uBMin[${MAX}]; uniform vec3 uBMax[${MAX}]; uniform vec3 uBCol[${MAX}]; uniform float uBA[${MAX}];`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+for(int i=0;i<${MAX};i++){ if(i>=uBN) break;
+  if(vWPos.x>=uBMin[i].x && vWPos.y>=uBMin[i].y && vWPos.z>=uBMin[i].z && vWPos.x<=uBMax[i].x && vWPos.y<=uBMax[i].y && vWPos.z<=uBMax[i].z){
+    diffuseColor.rgb = mix(diffuseColor.rgb, uBCol[i], uBA[i]); } }`);
+  };
+  return mat;
+}
+function sdrBuild(){
+  const T = THREE;
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(38, 1.4, 0.3, 900);
+  const renderer = new T.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+  const controls = new T.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.maxDistance = 320; controls.minDistance = 2;
+  controls.addEventListener('start', ()=>{ sdr.anim=null; });
+  scene.add(new T.HemisphereLight(0xffffff, 0x445566, 0.95));
+  const dl = new T.DirectionalLight(0xffffff, 0.7); dl.position.set(60,90,-70); scene.add(dl);
+  const grid = new T.GridHelper(160, 32, 0x8899aa, 0x8899aa); grid.position.set(17, 0, 15); grid.material.transparent=true; grid.material.opacity=0.2; scene.add(grid);
+  sdr.clip = new T.Plane(new T.Vector3(0,0,1), 1000);
+  Object.assign(sdr, {ready:true, renderer, scene, camera, controls});
+  sdrView('tong', true);
+  const ray = new T.Raycaster(), ndc = new T.Vector2(); let down=null;
+  const hit = ev=>{ const r=renderer.domElement.getBoundingClientRect(); ndc.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(ndc, camera);
+    const objs = []; Object.values(sdr.labels).forEach(s=>{ if(s.visible) objs.push(s); });
+    Object.values(sdr.nodes).forEach(n=>{ if(n.layer==='ap-luc' && n.obj.visible) objs.push(n.obj); });
+    const hs = ray.intersectObjects(objs, false).filter(h=> !(sdr.clipOn && h.point.z < sdr.cutZ));
+    return hs[0] || null; };
+  const zoneAt = h=>{
+    if(!h) return null; if(h.object.isSprite) return h.object.userData.zoneId;
+    const inf = sdr.info; if(!inf) return null; const nm = h.object.userData.node;
+    for(const id in inf.zones){ const z = inf.zones[id]; if(z.nodes.includes(nm) && z.box && h.point.x>=z.box.min.x && h.point.x<=z.box.max.x && h.point.y>=z.box.min.y && h.point.y<=z.box.max.y) return id; }
+    return null; };
+  renderer.domElement.addEventListener('pointerdown', ev=>{ down=[ev.clientX,ev.clientY]; });
+  renderer.domElement.addEventListener('pointerup', ev=>{ if(!down) return; const mv=Math.hypot(ev.clientX-down[0],ev.clientY-down[1]); down=null;
+    if(mv<5){ const id = zoneAt(hit(ev)); if(id) sdPickZone(id); } });
+  let lastMove = 0;
+  renderer.domElement.addEventListener('pointermove', ev=>{
+    const tip = document.getElementById('sd3d-tip'); if(!tip) return;
+    if(ev.buttons || ev.pointerType==='touch'){ tip.style.display='none'; return; }
+    const now = performance.now(); if(now-lastMove<120) return; lastMove = now;
+    const h = hit(ev); if(!h){ tip.style.display='none'; renderer.domElement.style.cursor='grab'; return; }
+    const id = zoneAt(h), inf = sdr.info, nm = h.object.userData.node;
+    const z = id && inf ? inf.zones[id] : null;
+    renderer.domElement.style.cursor = z ? 'pointer' : 'grab';
+    const r = renderer.domElement.getBoundingClientRect();
+    tip.innerHTML = (z ? `<b>${esc(z.so)}. ${esc(z.ten)}</b><br>${z.phatHien} hạng mục phát hiện · cắt thay xong ${z.catXong}/${z.catThay}<br>` : '')
+      + `<span style="opacity:.8">${esc(SDR_NODE_TEN[nm]||nm||'')} · EL ${h.point.y.toFixed(2)}</span>`;
+    tip.style.display='block'; tip.style.left=Math.min(ev.clientX-r.left+12, r.width-220)+'px'; tip.style.top=(ev.clientY-r.top+12)+'px';
+  });
+  renderer.domElement.addEventListener('pointerleave', ()=>{ const tip=document.getElementById('sd3d-tip'); if(tip) tip.style.display='none'; });
+  window.addEventListener('resize', ()=>setTimeout(sdrResize,50));
+}
+function sdrResize(){
+  if(!sdr.ready) return; const host=document.getElementById('sd3d-host'); if(!host) return;
+  const w=host.clientWidth, h=host.clientHeight; if(!w||!h) return;
+  sdr.renderer.setSize(w,h,false); sdr.renderer.domElement.style.width='100%'; sdr.renderer.domElement.style.height='100%';
+  sdr.camera.aspect=w/h; sdr.camera.updateProjectionMatrix();
+}
+window.sdrView = function(key, instant){
+  if(!sdr.ready) return; const v=SDR_VIEWS[key]||SDR_VIEWS.tong;
+  if(instant){ sdr.camera.position.set(...v.pos); sdr.controls.target.set(...v.tgt); sdr.controls.update(); return; }
+  sdr.anim = {t0:performance.now(), p0:sdr.camera.position.clone(), q0:sdr.controls.target.clone(), p1:new THREE.Vector3(...v.pos), q1:new THREE.Vector3(...v.tgt)};
+};
+function sdrFocus(z){
+  if(!z || !z.box) return; const c = new THREE.Vector3(); const b = z.box;
+  const nb = new THREE.Box3(); z.nodes.forEach(nm=>{ const n=sdr.nodes[nm]; if(n) nb.union(n.bbox); });
+  if(nb.isEmpty()) return; const bb = nb.clone().intersect(new THREE.Box3(b.min, b.max)); if(bb.isEmpty()) return;
+  bb.getCenter(c); const s = bb.getSize(new THREE.Vector3()); const d = Math.max(12, Math.max(s.x, s.y, s.z)*1.4);
+  sdr.anim = {t0:performance.now(), p0:sdr.camera.position.clone(), q0:sdr.controls.target.clone(), p1:new THREE.Vector3(c.x+d*0.55, c.y+d*0.35, c.z-d), q1:c};
+}
+function sdrLayerOn(id){ const L = Object.assign({'ap-luc':true}, sdState().r3dLayers||{}); return !!L[id]; }
+window.sdrToggleLayer = function(id, on){
+  const sd=sdState(); sd.r3dLayers = Object.assign({'ap-luc':true}, sd.r3dLayers||{}); sd.r3dLayers[id]=on;
+  if(on && !sdr.loaded[id]) sdrLoadLayer(id); sdrApplyVis();
+};
+window.sdrToggleNode = function(nm, on){ const sd=sdState(); sd.r3dHide = Object.assign({}, sd.r3dHide||{}); sd.r3dHide[nm] = !on; sdrApplyVis(); };
+window.sdrWall = function(mode){ sdState().r3dWall = mode; sdrApplyVis(); document.querySelectorAll('.sdr-wall').forEach(b=>b.classList.toggle('on', b.dataset.m===mode)); };
+window.sdrClip = function(v){
+  // Cat doc theo be rong lo: bo phan phia nguoi xem (z nho) de nhin vao ben trong
+  const sd=sdState(); sd.r3dClip = +v; if(!sdr.ready) return;
+  const zs = sdr.zRange || [0, 31]; sdr.clipOn = +v > 0; sdr.cutZ = zs[0] + (zs[1]-zs[0]) * (+v)/100;
+  sdr.clip.normal.set(0,0,1); sdr.clip.constant = -sdr.cutZ;
+  sdr.renderer.clippingPlanes = sdr.clipOn ? [sdr.clip] : [];
+  const lb=document.getElementById('sdr-clip-lbl'); if(lb) lb.textContent = sdr.clipOn ? (Math.round(+v)+'%') : 'tắt';
+};
+function sdrApplyVis(){
+  if(!sdr.ready) return; const sd=sdState(); const hide = sd.r3dHide||{}; const wall = sd.r3dWall||'trong';
+  Object.values(sdr.nodes).forEach(n=>{
+    n.obj.visible = sdrLayerOn(n.layer) && !hide[n.name] && !(wall==='an' && SDR_WALL_NODES.includes(n.name));
+    if(SDR_WALL_NODES.includes(n.name)){ const m=n.obj.material; m.transparent = wall==='trong'; m.opacity = wall==='trong'?0.28:1; m.depthWrite = wall!=='trong'; m.needsUpdate=true; }
+  });
+  Object.keys(sdr.labels).forEach(id=>{ const s=sdr.labels[id]; s.visible = (sd.layers3d? sd.layers3d.so!==false : true) && !!(sdr.info && sdr.info.zones[id] && sdr.info.zones[id].labelPos); });
+}
+function sdrLoadLayer(id){
+  if(sdr.loaded[id] || sdr.loading[id]) return;
+  sdr.loading[id] = true; delete sdr.failed[id]; sdrStatus();
+  const L = new THREE.GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
+  L.load('lo3d-'+id+'.glb', g=>{
+    sdr.scene.add(g.scene); g.scene.updateMatrixWorld(true); // can ma tran the gioi (file nen co phep luong tu hoa toa do) truoc khi tinh khung bao
+    g.scene.traverse(o=>{
+      if(!o.isMesh) return; const nm = o.name || (o.parent && o.parent.name) || '';
+      o.userData.node = nm;
+      // File nen luong tu hoa toa do (so nguyen chuan hoa); three r128 chua tu giai chuan hoa khi tinh khung bao /
+      // bam chon, nen doi toa do ve so thuc truoc.
+      const pa = o.geometry.attributes.position;
+      if(pa && (pa.normalized || !(pa.array instanceof Float32Array))){
+        const A = pa.array || (pa.data && pa.data.array);
+        const div = !pa.normalized ? 1 : (A instanceof Int16Array ? 32767 : A instanceof Uint16Array ? 65535 : A instanceof Int8Array ? 127 : A instanceof Uint8Array ? 255 : 1);
+        const f = new Float32Array(pa.count*3);
+        for(let k=0;k<pa.count;k++){ f[k*3]=Math.max(pa.getX(k)/div,-1); f[k*3+1]=Math.max(pa.getY(k)/div,-1); f[k*3+2]=Math.max(pa.getZ(k)/div,-1); }
+        o.geometry.setAttribute('position', new THREE.BufferAttribute(f,3));
+      }
+      o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
+      if(id==='ap-luc'){ const c = o.material.color ? o.material.color.clone() : new THREE.Color(0x9aa8b6); o.material = sdrZoneMaterial(c); }
+      else { o.material.side = THREE.DoubleSide; }
+      const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+      sdr.nodes[nm] = {name:nm, layer:id, obj:o, bbox:bb};
+    });
+    sdr.loaded[id] = true; sdr.loading[id] = false;
+    if(id==='ap-luc'){ const b=new THREE.Box3(); Object.values(sdr.nodes).forEach(n=>{ if(n.layer==='ap-luc') b.union(n.bbox); }); sdr.zRange=[b.min.z, b.max.z]; sdrClip(sdState().r3dClip||0); }
+    sdrApply(); sdrStatus();
+    if(document.getElementById('sdr-nodes')) render(); // cap nhat danh sach cum thiet bi
+  }, ev=>{ const el=document.getElementById('sdr-status'); if(el && ev.total) el.textContent = 'Đang tải "'+id+'" '+Math.round(ev.loaded/ev.total*100)+'%'; },
+  err=>{ sdr.loading[id]=false; sdr.failed[id]=true; sdrStatus(); });
+}
+function sdrStatus(){
+  const el = document.getElementById('sdr-status'); if(!el) return;
+  const ld = Object.keys(sdr.loading).filter(k=>sdr.loading[k]); const fl = Object.keys(sdr.failed);
+  el.innerHTML = ld.length ? 'Đang tải mô hình: '+ld.map(k=>esc((SDR_LAYERS.find(x=>x.id===k)||{}).ten||k)).join(', ')+'…'
+    : fl.length ? '<span style="color:var(--danger);">Không tải được: '+fl.map(k=>'lo3d-'+k+'.glb').join(', ')+' — kiểm tra file đã đưa lên GitHub cùng index.html chưa.</span>' : '';
+  const ov = document.querySelector('#sd3d-host .sd3d-loading'); if(ov) ov.style.display = (sdr.loaded['ap-luc']) ? 'none' : 'flex';
+}
+// Ap mau theo vung + nhan so
+function sdrApply(){
+  const inf = sdr.info; if(!sdr.ready || !inf) return;
+  const per = {}; // node -> danh sach hop
+  Object.keys(inf.zones).forEach(id=>{ const z=inf.zones[id]; if(!z.box) return;
+    const t = inf.vmax ? z.v/inf.vmax : 0; const sel = id===inf.sel;
+    const col = sel ? new THREE.Color(0x2563eb) : (z.v>0 ? sd3dHeatColorS(t) : null);
+    if(!col) return;
+    z.nodes.forEach(nm=>{ (per[nm]=per[nm]||[]).push({box:z.box, col, a: sel?0.75:0.9}); }); });
+  Object.values(sdr.nodes).forEach(n=>{ if(n.layer!=='ap-luc') return; const u=n.obj.material.userData.u; if(!u) return;
+    const L = (per[n.name]||[]).slice(0,8); u.uBN.value = L.length;
+    L.forEach((b,i)=>{ u.uBMin.value[i].copy(b.box.min); u.uBMax.value[i].copy(b.box.max); u.uBCol.value[i].copy(b.col); u.uBA.value[i]=b.a; }); });
+  // nhan so: dat o tam phan giao giua hop vung va khung bao cac cum thiet bi
+  Object.keys(inf.zones).forEach(id=>{
+    const z = inf.zones[id]; let sp = sdr.labels[id];
+    if(!z.box){ if(sp) sp.visible=false; return; }
+    const nb = new THREE.Box3(); z.nodes.forEach(nm=>{ const n=sdr.nodes[nm]; if(n) nb.union(n.bbox); });
+    if(nb.isEmpty()){ z.labelPos=null; if(sp) sp.visible=false; return; }
+    const bb = nb.clone().intersect(new THREE.Box3(z.box.min, z.box.max)); if(bb.isEmpty()){ z.labelPos=null; if(sp) sp.visible=false; return; }
+    const c = bb.getCenter(new THREE.Vector3()); c.z = bb.min.z - 1.5; if(bb.max.x-bb.min.x < 1.2) c.y = bb.max.y - 1.0; /* vach mong (QNVN): dat nhan len cao de khong de len so cac tang */ z.labelPos = c;
+    if(!sp){ const cv=document.createElement('canvas'); cv.width=cv.height=128; const tex=new THREE.CanvasTexture(cv);
+      sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false, transparent:true})); sp.scale.set(2.4,2.4,1); sp.renderOrder=10;
+      sp.userData = {zoneId:id, cv, tex}; sdr.labels[id]=sp; sdr.scene.add(sp); }
+    sp.position.copy(c);
+    const t = inf.vmax ? z.v/inf.vmax : 0, sel = id===inf.sel, g = sp.userData.cv.getContext('2d');
+    g.clearRect(0,0,128,128); g.beginPath(); g.arc(64,64,54,0,Math.PI*2); g.fillStyle = z.v>0 ? ('#'+sd3dHeatColorS(t).getHexString()) : '#ffffff'; g.fill();
+    g.lineWidth = sel?12:7; g.strokeStyle = sel?'#1d4ed8':(z.v>0?'#7f1015':'#174f9a'); g.stroke();
+    g.fillStyle = (z.v>0 && t>0.45) ? '#ffffff' : '#16232e'; g.font='bold 58px system-ui,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(String(z.so),64,68);
+    sp.userData.tex.needsUpdate = true;
+  });
+  sdrApplyVis();
+}
+function sd3dHeatColorS(t){ const a=[244,180,182], b=[179,23,29]; return new THREE.Color(...a.map((v,i)=>(v+(b[i]-v)*t)/255)); }
+function sdrLoop(){
+  if(!sdr.ready){ sdr.looping=false; return; }
+  if(!document.body.contains(sdr.renderer.domElement)){ sdr.looping=false; return; }
+  if(sdr.anim){ const a=sdr.anim, k=Math.min(1,(performance.now()-a.t0)/750), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    sdr.camera.position.lerpVectors(a.p0,a.p1,e); sdr.controls.target.lerpVectors(a.q0,a.q1,e); if(k>=1) sdr.anim=null; }
+  sdr.controls.update(); sdr.renderer.render(sdr.scene, sdr.camera);
+  requestAnimationFrame(sdrLoop);
+}
+async function sdrMount(){
+  const host = document.getElementById('sd3d-host'); if(!host) return;
+  try{ await ensureGLTF(); }
+  catch(e){ host.innerHTML = '<div class="sd-sub" style="padding:30px;text-align:center;">Không tải được thư viện 3D (cần kết nối mạng). Vui lòng thử lại hoặc dùng chế độ 2D.</div>'; return; }
+  const h2 = document.getElementById('sd3d-host'); if(!h2) return;
+  const first = !sdr.ready; if(first) sdrBuild();
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--input-bg').trim() || '#0d1b26';
+  sdr.renderer.setClearColor(new THREE.Color(bg), 1);
+  h2.querySelectorAll('canvas').forEach(c=>c.remove()); h2.insertBefore(sdr.renderer.domElement, h2.firstChild);
+  sdrResize();
+  SDR_LAYERS.forEach(L=>{ if(sdrLayerOn(L.id) && !sdr.loaded[L.id]) sdrLoadLayer(L.id); });
+  sdrApply(); sdrStatus();
+  if(sdr.info && sdr.info.sel && sdr.info.sel!==sdr.lastSel && !first) sdrFocus(sdr.info.zones[sdr.info.sel]);
+  sdr.lastSel = sdr.info ? sdr.info.sel : null;
+  if(!sdr.looping){ sdr.looping=true; requestAnimationFrame(sdrLoop); }
+}
 function renderSoDo(){
   const sd = sdState();
   const toMayList = uniq(state.dots.map(d=>d.toMay).filter(Boolean)).sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
@@ -4859,6 +5441,22 @@ function renderSoDo(){
     const evt = editing ? `onpointerdown="sdMarkerDown(event, ${esc(JSON.stringify(z.id))})"` : `onclick="sdPickZone(${esc(JSON.stringify(z.id))})"`;
     return `<div class="sd-mk ${sel?'sel':''} ${editing?'edit':''}" style="left:${z.x}%;top:${z.y}%;${bg}" ${evt} title="${esc(tip)}">${z.so}${!editing&&v>0?`<span class="sd-cnt">${v}</span>`:''}${editing&&sel?`<span class="sd-mklbl">${esc(z.ten)}</span>`:''}</div>`;
   }).join('');
+  const is3d = !editing && sd.view==='3d';
+  if(is3d){
+    const inf = {vmax, sel: sd.zoneId, zones:{}};
+    zones.forEach(z=>{ if(SD3D_PARTS[z.id]) inf.zones[z.id] = {so:z.so, ten:z.ten, v:val(z.id), phatHien:zStat[z.id].phatHien, catXong:zStat[z.id].catXong, catThay:zStat[z.id].catThay}; });
+    sd3d.info = inf; setTimeout(sd3dMount, 0);
+  }
+  const isReal = !editing && sd.view==='that';
+  if(isReal){
+    const inf = {vmax, sel: sd.zoneId, zones:{}};
+    zones.forEach(z=>{ const m = sdrM3d(z); if(!m || !m.nodes || !m.nodes.length || !m.el) return;
+      inf.zones[z.id] = {so:z.so, ten:z.ten, v:val(z.id), phatHien:zStat[z.id].phatHien, catXong:zStat[z.id].catXong, catThay:zStat[z.id].catThay,
+        nodes:m.nodes, box: window.THREE ? sdrBox(m) : null, m}; });
+    sdr.info = inf; setTimeout(()=>{ ensureGLTF().then(()=>{ Object.values(inf.zones).forEach(z=>{ if(!z.box) z.box=sdrBox(z.m); }); sdrMount(); }).catch(()=>sdrMount()); }, 0);
+  }
+  const khongThat = zones.filter(z=>{ const m=sdrM3d(z); return !(m && m.nodes && m.nodes.length && m.el); });
+  const khong3d = zones.filter(z=>!SD3D_PARTS[z.id]);
   const selZone = !editing && sd.zoneId ? zones.find(z=>z.id===sd.zoneId) : null;
   const side = editing ? sdConfigPanel()
     : selZone ? sdZonePanel(selZone, {kt, sc, dotsSel, allDotsTM, zoneOf, cfg})
@@ -4868,6 +5466,31 @@ function renderSoDo(){
         <div class="sd-legend">${zones.map(z=>`<div class="sd-click" onclick="sdPickZone(${esc(JSON.stringify(z.id))})"><span class="sd-so">${z.so}</span> ${esc(z.ten)} <em>${val(z.id)||''}</em></div>`).join('')}</div>
         <div class="settings-note" style="margin-top:12px;">👆 Bấm vào một số trên sơ đồ để xem tóm tắt lịch sử kiểm tra – sửa chữa của vùng đó.</div></div>`;
 
+  const fullInfo = (sd.full3d && selZone) ? (()=>{ const st=zStat[selZone.id]; return `<div class="sd3d-info"><div style="display:flex;justify-content:space-between;gap:8px;"><b><span class="sd-so">${selZone.so}</span> ${esc(selZone.ten)}</b><button class="mini-btn" onclick="sdPickZone(${esc(JSON.stringify(selZone.id))})">✕</button></div>
+            <div class="sd-sub">Ống kiểm tra ${st.ongKT} · phát hiện ${st.phatHien} · cắt thay xong ${st.catXong}/${st.catThay} · ${st.doanOngXong} đoạn ống · % thấp nhất ${sdFmtPct(st.minPct)}</div>
+            <button class="mini-btn" style="margin-top:6px;" onclick="sd3dFull(false);setTimeout(()=>{const e=document.getElementById('sd-panel');if(e)e.scrollIntoView({behavior:'smooth'});},60)">Xem chi tiết lịch sử</button></div>`; })() : '';
+  const realLayers = Object.assign({'ap-luc':true}, sd.r3dLayers||{}), realHide = sd.r3dHide||{};
+  const realBlock = !isReal ? '' : `<div class="sd3d-bar">
+          <span class="sd3d-lbl">Góc nhìn</span>
+          ${[['tong','Tổng thể'],['buong','Buồng lửa'],['khoi','Đường khói xuống'],['ben','Mặt đứng'],['dinh','Từ đỉnh lò']].map(([k,l])=>`<button class="mini-btn" onclick="sdrView('${k}')">${l}</button>`).join('')}
+          <button id="sd3d-fullbtn" class="mini-btn" style="margin-left:auto;" onclick="sd3dFull()">${sd.full3d?'✕ Thoát toàn màn hình':'⛶ Toàn màn hình'}</button>
+        </div>
+        <div class="sd3d-bar">
+          <span class="sd3d-lbl">Tường lò</span>
+          ${[['trong','Trong suốt'],['dac','Đặc'],['an','Ẩn']].map(([m,l])=>`<button class="mini-btn sdr-wall ${(sd.r3dWall||'trong')===m?'on':''}" data-m="${m}" onclick="sdrWall('${m}')">${l}</button>`).join('')}
+          <span class="sd3d-lbl" style="margin-left:6px;">Cắt dọc</span>
+          <input type="range" min="0" max="95" step="1" value="${sd.r3dClip||0}" oninput="sdrClip(this.value)" style="width:120px;"> <span id="sdr-clip-lbl" class="sd-sub" style="margin:0;">${sd.r3dClip?Math.round(sd.r3dClip)+'%':'tắt'}</span>
+          <label class="sd3d-chk" style="margin-left:6px;"><input type="checkbox" ${(Object.assign({so:true}, sd.layers3d||{})).so?'checked':''} onchange="sd3dLayer('so',this.checked);sdrApplyVis()"> Số vùng</label>
+        </div>
+        <div class="sd3d-bar"><span class="sd3d-lbl">Lớp</span>
+          ${SDR_LAYERS.map(L=>`<label class="sd3d-chk"><input type="checkbox" ${realLayers[L.id]?'checked':''} onchange="sdrToggleLayer('${L.id}',this.checked)"> ${esc(L.ten)}${L.mac?'':` <span class="sd-sub" style="margin:0;">(${L.mb} MB)</span>`}</label>`).join('')}
+        </div>
+        <details class="sdr-nodes"><summary>Cụm thiết bị phần áp lực — bật/tắt từng cụm</summary><div id="sdr-nodes" class="sdr-nodegrid">
+          ${Object.keys(SDR_NODE_TEN).map(nm=>`<label class="sd3d-chk"><input type="checkbox" ${realHide[nm]?'':'checked'} onchange="sdrToggleNode(${esc(JSON.stringify(nm))},this.checked)"> ${esc(SDR_NODE_TEN[nm])}</label>`).join('')}
+        </div></details>
+        <div id="sdr-status" class="sd-sub" style="min-height:16px;margin:2px 0 6px;"></div>
+        <div id="sd3d-host" class="sd3d-host"><div class="sd-sub sd3d-loading">Đang tải mô hình 3D thật (~9 MB lần đầu)…</div><div id="sd3d-tip" class="sd3d-tip"></div>${fullInfo}</div>
+        <div class="sd-sub" style="margin-top:6px;">Mô hình theo bộ bản vẽ thiết kế 3D (kích thước thật, dùng chung thiết kế Nghi Sơn). Kéo để xoay · cuộn/chụm 2 ngón để phóng to · rê chuột để xem cụm thiết bị và cao độ · bấm vào vùng tô màu hoặc số để xem tóm tắt. Lần đầu mở cần tải ~9 MB; các lớp khác chỉ tải khi bật.${khongThat.length?` Các vùng chưa gắn vào mô hình thật: ${esc(khongThat.map(z=>z.so+'. '+z.ten).join(', '))}.`:''}</div>`;
   return `<div class="page-head"><div><div class="page-eyebrow">Sơ đồ kiểm tra ống lò · NMNĐ Nghi Sơn</div><div class="page-title">Sơ đồ lò</div></div>
     ${isAdminUser() && !editing ? `<button class="btn-ghost" onclick="sdStartEdit()">⚙️ Thiết lập sơ đồ</button>` : ''}</div>
   <div class="form-panel" style="padding:12px 16px;">
@@ -4882,16 +5505,35 @@ function renderSoDo(){
   </div>
   ${chuaGan.length && !editing ? `<div class="settings-note" style="margin-bottom:12px;border-left:3px solid var(--warn);padding-left:10px;">⚠️ ${chuaGan.length} bản ghi kiểm tra thuộc thiết bị chưa gán số vùng (${esc(chuaGanCombos.slice(0,6).join('; '))}${chuaGanCombos.length>6?'…':''}).${isAdminUser()?' Bấm "Thiết lập sơ đồ" để gán.':' Liên hệ Admin để khai báo.'}</div>` : ''}
   <div class="sd-layout">
-    <div class="stat-card sd-mapcard">
-      ${editing ? `<div class="sd-sub" style="margin:0 0 8px;">✋ Kéo các số đến đúng vị trí vùng trên bản vẽ. Số đang chọn được viền xanh.</div>` : `<div class="sd-maphead"><div class="sd-chips">
+    <div class="stat-card sd-mapcard ${(is3d||isReal)&&sd.full3d?'sd-full':''}">
+      ${editing ? `<div class="sd-sub" style="margin:0 0 8px;">✋ Kéo các số đến đúng vị trí vùng trên bản vẽ. Số đang chọn được viền xanh.</div>` : `<div class="sd-chips" style="margin-bottom:8px;">
+          <button class="sd-chipbtn ${!is3d&&!isReal?'on':''}" onclick="sdSet('view','2d')">🗺️ 2D bản vẽ</button>
+          <button class="sd-chipbtn ${is3d?'on':''}" onclick="sdSet('view','3d')">🧊 3D mô phỏng</button>
+          <button class="sd-chipbtn ${isReal?'on':''}" onclick="sdSet('view','that')">🏗️ 3D mô hình thật</button></div>
+        <div class="sd-maphead"><div class="sd-chips">
           <button class="sd-chipbtn ${sd.metric==='phatHien'?'on':''}" onclick="sdSet('metric','phatHien')">Tô màu theo hạng mục phát hiện</button>
           <button class="sd-chipbtn ${sd.metric==='catXong'?'on':''}" onclick="sdSet('metric','catXong')">Theo vị trí đã cắt thay</button></div>
         <div class="sd-scale"><span>0</span><i></i><span>${vmax}</span></div></div>`}
-      <div class="sd-map ${editing?'editing':''}">
+      ${isReal ? realBlock : is3d ? `<div class="sd3d-bar">
+          <span class="sd3d-lbl">Góc nhìn</span>
+          ${[['tong','Tổng thể'],['buong','Buồng lửa'],['khoi','Đường khói xuống'],['ben','Mặt cắt đứng'],['dinh','Từ đỉnh lò']].map(([k,l])=>`<button class="mini-btn" onclick="sd3dView('${k}')">${l}</button>`).join('')}
+        </div>
+        <div class="sd3d-bar">
+          <span class="sd3d-lbl">Hiển thị</span>
+          ${[['mo','Mặt cắt mở'],['trong','Xuyên thấu'],['dac','Hoàn chỉnh']].map(([m,l])=>`<button class="mini-btn sd3d-shell ${(sd.shell3d||'mo')===m?'on':''}" data-m="${m}" onclick="sd3dShell('${m}')">${l}</button>`).join('')}
+          <span class="sd3d-lbl" style="margin-left:6px;">Lớp</span>
+          ${[['so','Số vùng'],['el','Thước cao độ'],['khoi','Dòng khói']].map(([k,l])=>`<label class="sd3d-chk"><input type="checkbox" ${(Object.assign({so:true, el:true, khoi:false}, sd.layers3d||{}))[k]?'checked':''} onchange="sd3dLayer('${k}',this.checked)"> ${l}</label>`).join('')}
+          <button id="sd3d-fullbtn" class="mini-btn" style="margin-left:auto;" onclick="sd3dFull()">${sd.full3d?'✕ Thoát toàn màn hình':'⛶ Toàn màn hình'}</button>
+        </div>
+        <div id="sd3d-host" class="sd3d-host"><div class="sd-sub sd3d-loading">Đang tải mô hình 3D…</div><div id="sd3d-tip" class="sd3d-tip"></div>
+          ${fullInfo}
+        </div>
+        <div class="sd-sub" style="margin-top:6px;">Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · bấm vào cụm ống hoặc số để xem tóm tắt. Mô phỏng theo cao độ bản vẽ, bề rộng lò 24 m — mang tính sơ đồ, không phải kích thước thiết kế chính xác.${khong3d.length?` Các vùng chỉ có trên 2D: ${esc(khong3d.map(z=>z.so+'. '+z.ten).join(', '))}.`:''}</div>`
+      : `<div class="sd-map ${editing?'editing':''}">
         <img src="${SD_IMG}" alt="Sơ đồ kiểm tra ống lò" draggable="false" onerror="this.parentNode.classList.add('noimg')">
         <div class="sd-noimg">Không tải được ảnh sơ đồ (${SD_IMG}). Kiểm tra file đã được đưa lên GitHub cùng index.html chưa.</div>
         ${markers}
-      </div>
+      </div>`}
     </div>
     <div class="sd-side">${side}</div>
   </div>`;
